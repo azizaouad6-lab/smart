@@ -1,0 +1,2329 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Smart Life Planner : poste de commandement personnel pour rotation douanière 12 h, formation Full Stack, objectifs hebdomadaires et minuteur de focus.">
+<meta name="theme-color" content="#0B7A84">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Life Planner">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>html{color-scheme:light dark}body{margin:0}</style>
+<title>Smart Life Planner — Poste de commandement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* =====================================================================
+   SMART LIFE PLANNER v2 — Design System
+   Poste de commandement calme : surfaces stratifiées, bordures fines,
+   code couleur sémantique par nature de journée (jour, nuit, récup.,
+   repos, cours). Mode clair & sombre équilibrés, contraste AA+.
+   ===================================================================== */
+:root{
+  --bg:#EFF3F7; --surface:#FFFFFF; --surface2:#E8EEF5; --surface3:#F6F8FB;
+  --fg:#101726; --muted:#5A677D; --line:#D7E0EA; --line2:#E6ECF2;
+  --accent:#0B7A84; --accent-fg:#FFFFFF; --accent-soft:#D4ECEE; --accent-hov:#09656E;
+  --day:#B57B00; --day-soft:#FBF0CE; --night:#3949AB; --night-soft:#E0E4F8;
+  --recov:#7150A3; --recov-soft:#EAE2F5; --rest:#1E8559; --rest-soft:#D6F0E4;
+  --course:#B83470; --course-soft:#F9DFEB; --conge:#5B687D; --conge-soft:#E3E8F0;
+  --danger:#C63434; --danger-soft:#FBE0E0; --warn:#A56400; --warn-soft:#FBECCB; --info:#295AB8; --info-soft:#DCE7FB;
+  --c-fr:#2D62CE; --c-en:#7D47C8; --c-ai:#0B7A84; --c-sport:#D4561C; --c-other:#606E84; --c-rattrapage:#B83470;
+  --shadow:0 1px 2px rgba(16,23,38,.04),0 6px 18px rgba(16,23,38,.05);
+  --shadow-lg:0 20px 56px rgba(16,23,38,.22);
+  --glass:rgba(255,255,255,.86);
+  --f-head:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --f-body:'Inter','Segoe UI',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --r:16px; --rs:11px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B1018; --surface:#121A26; --surface2:#1B2536; --surface3:#0F1621;
+  --fg:#E9EFF7; --muted:#8FA0B8; --line:#232F44; --line2:#1C2638;
+  --accent:#3CC4D0; --accent-fg:#042428; --accent-soft:#0F353A; --accent-hov:#57D2DD;
+  --day:#F2B830; --day-soft:#352A0E; --night:#8FA0F8; --night-soft:#1D2550;
+  --recov:#BCA2E6; --recov-soft:#2B2242; --rest:#4ED095; --rest-soft:#113627;
+  --course:#F27EB0; --course-soft:#41182C; --conge:#9AA7BD; --conge-soft:#20293B;
+  --danger:#FF8282; --danger-soft:#3F181A; --warn:#F4B860; --warn-soft:#37280D; --info:#8CB0FF; --info-soft:#172748;
+  --c-fr:#7AA3FF; --c-en:#BF97F6; --c-ai:#3CC4D0; --c-sport:#FF9560; --c-other:#9AA7BD; --c-rattrapage:#F27EB0;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.22);
+  --shadow-lg:0 24px 64px rgba(0,0,0,.55);
+  --glass:rgba(18,26,38,.86);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0B1018; --surface:#121A26; --surface2:#1B2536; --surface3:#0F1621;
+  --fg:#E9EFF7; --muted:#8FA0B8; --line:#232F44; --line2:#1C2638;
+  --accent:#3CC4D0; --accent-fg:#042428; --accent-soft:#0F353A; --accent-hov:#57D2DD;
+  --day:#F2B830; --day-soft:#352A0E; --night:#8FA0F8; --night-soft:#1D2550;
+  --recov:#BCA2E6; --recov-soft:#2B2242; --rest:#4ED095; --rest-soft:#113627;
+  --course:#F27EB0; --course-soft:#41182C; --conge:#9AA7BD; --conge-soft:#20293B;
+  --danger:#FF8282; --danger-soft:#3F181A; --warn:#F4B860; --warn-soft:#37280D; --info:#8CB0FF; --info-soft:#172748;
+  --c-fr:#7AA3FF; --c-en:#BF97F6; --c-ai:#3CC4D0; --c-sport:#FF9560; --c-other:#9AA7BD; --c-rattrapage:#F27EB0;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.22);
+  --shadow-lg:0 24px 64px rgba(0,0,0,.55);
+  --glass:rgba(18,26,38,.86);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--f-body);padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0;min-height:100dvh;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{-webkit-tap-highlight-color:transparent}
+h1,h2,h3,h4{font-family:var(--f-head);margin:0;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:20px} h3{font-size:15px}
+p{margin:0}
+.mut{color:var(--muted)} .sm{font-size:12px} .xs{font-size:11px} .num{font-variant-numeric:tabular-nums} .mono{font-family:var(--f-mono)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:7px}
+
+/* ---------- Structure principale ---------- */
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);gap:28px;max-width:1340px;margin:0 auto;padding-block:20px 44px}
+.side{position:sticky;top:20px;align-self:start;display:flex;flex-direction:column;gap:5px}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 14px}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(155deg,#11939E,#074F57);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 4px 12px rgba(11,122,132,.28)}
+.logo .ic{width:21px;height:21px}
+.brand b{font-family:var(--f-head);font-size:16.5px;line-height:1.1;display:block}
+.brand span{font-size:11.5px;color:var(--muted)}
+
+.side-status{margin:0 2px 10px;padding:11px 12px;border-radius:13px;background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.03);display:flex;flex-direction:column;gap:8px}
+.side-status .ss-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;font-weight:600}
+.cycle-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.cycle-pill{padding:4px 2px;border-radius:7px;text-align:center;font-size:10.5px;font-weight:700;background:var(--surface2);color:var(--muted);transition:transform .15s}
+.cycle-pill.cur{background:var(--ks);color:var(--k);box-shadow:inset 0 0 0 1.5px var(--k)}
+
+.nav{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:11px;border:1px solid transparent;background:none;cursor:pointer;color:var(--muted);font-weight:500;text-align:left;width:100%;transition:background .15s,color .15s,border-color .15s}
+.nav:hover{background:var(--surface2);color:var(--fg)}
+.nav.on{background:var(--surface);color:var(--fg);border-color:var(--line);box-shadow:0 1px 3px rgba(16,23,38,.05);font-weight:600}
+.nav.on .ic{color:var(--accent)}
+.nav .nb{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;font-size:11px;font-weight:700;display:inline-grid;place-items:center;background:var(--danger-soft);color:var(--danger)}
+.nav .nb.warn{background:var(--warn-soft);color:var(--warn)}
+.ic{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.side-foot{margin-top:12px;padding:12px;border-radius:13px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--muted)}
+.side-foot .sf-row{display:flex;align-items:center;justify-content:space-between;color:var(--fg);font-weight:600;font-size:12px}
+.kbd{font-family:var(--f-mono);font-size:10.5px;padding:2px 6px;border-radius:5px;background:var(--surface2);border:1px solid var(--line);color:var(--muted);font-weight:600}
+.cmd-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--muted);font-size:12px;font-weight:500;cursor:pointer;transition:background .15s,color .15s}
+.cmd-btn:hover{background:var(--surface);color:var(--fg)}
+
+.main{min-width:0;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:2px}
+.top-titles{flex:1;min-width:180px}
+.top h1{font-size:27px;line-height:1.15}
+.top .date{color:var(--muted);font-size:12.5px;margin-top:2px}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.focus-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-family:var(--f-mono);font-size:12.5px;font-weight:600;cursor:pointer}
+.focus-pill .dotp{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.85)}}
+.bottom{display:none}
+
+/* ---------- Cartes & grilles ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);min-width:0;transition:border-color .15s,box-shadow .15s}
+.card>h3,.card-h{flex-wrap:wrap;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}
+.card-h h3{margin:0;font-size:15px}
+.card.soft{background:var(--surface3);box-shadow:none}
+.grid{display:grid;gap:16px;min-width:0}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gauto{grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sp{flex:1}
+.stack{display:flex;flex-direction:column;gap:10px;min-width:0}
+
+/* Entrée subtile */
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+main#main{display:flex;flex-direction:column;gap:16px;animation:fadeUp .2s ease-out}
+
+/* ---------- Boutons & contrôles ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600;font-size:13px;white-space:nowrap;transition:background .15s,border-color .15s,transform .1s,filter .15s}
+.btn:hover{background:var(--surface2)}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.btn.pri:hover{background:var(--accent-hov);border-color:var(--accent-hov)}
+.btn.ghost{background:none;border-color:transparent;color:var(--muted)}
+.btn.ghost:hover{background:var(--surface2);color:var(--fg)}
+.btn.dng{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 30%,var(--line))}
+.btn.dng:hover{background:var(--danger-soft)}
+.btn.sm{padding:5px 10px;font-size:12px;border-radius:8px}
+.btn .ic{width:15px;height:15px}
+.ib{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;color:var(--muted);transition:background .15s,color .15s}
+.ib:hover{background:var(--surface2);color:var(--fg)}
+.ib .ic{width:18px;height:18px}
+.ib.sm{width:30px;height:30px;border-radius:8px}.ib.sm .ic{width:15px;height:15px}
+
+/* ---------- Pastilles / Badges ---------- */
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.k-day{--k:var(--day);--ks:var(--day-soft)}
+.k-prenight{--k:var(--night);--ks:var(--night-soft)}
+.k-recovery{--k:var(--recov);--ks:var(--recov-soft)}
+.k-rest{--k:var(--rest);--ks:var(--rest-soft)}
+.k-conge{--k:var(--conge);--ks:var(--conge-soft)}
+.chip.k-day,.chip.k-prenight,.chip.k-recovery,.chip.k-rest,.chip.k-conge{background:var(--ks);color:var(--k)}
+.b-conflict{background:var(--danger-soft);color:var(--danger)}
+.b-afterNight{background:var(--recov-soft);color:var(--recov)}
+.b-ok{background:var(--rest-soft);color:var(--rest)}
+.b-planned{background:var(--surface2);color:var(--muted)}
+.b-present{background:var(--rest-soft);color:var(--rest)}
+.b-absent{background:var(--danger-soft);color:var(--danger)}
+.b-makeup{background:var(--info-soft);color:var(--info)}
+.b-done{background:var(--rest-soft);color:var(--rest)}
+.b-skipped{background:var(--conge-soft);color:var(--conge)}
+.b-todo{background:var(--warn-soft);color:var(--warn)}
+
+.tabs{display:inline-flex;align-self:flex-start;max-width:100%;gap:3px;overflow-x:auto;padding:4px;background:var(--surface2);border:1px solid var(--line2);border-radius:12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:0;background:none;padding:7px 14px;border-radius:9px;cursor:pointer;font-weight:600;font-size:13px;color:var(--muted);white-space:nowrap;transition:background .15s,color .15s}
+.tab:hover:not(.on){color:var(--fg)}
+.tab.on{background:var(--surface);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
+.segc{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-wrap:wrap;background:var(--surface)}
+.segc button{border:0;background:none;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer;color:var(--muted);border-right:1px solid var(--line);transition:background .15s,color .15s}
+.segc button:last-child{border-right:0}
+.segc button.on{background:var(--accent);color:var(--accent-fg)}
+.segc button.on.s-absent{background:var(--danger);color:#fff}
+.segc button.on.s-present{background:var(--rest);color:#fff}
+.segc button.on.s-makeup{background:var(--info);color:#fff}
+.segc button:hover:not(.on){background:var(--surface2);color:var(--fg)}
+
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:11.5px;font-weight:600;color:var(--muted)}
+.field input,.field select,.field textarea{padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:var(--surface);width:100%;min-width:0;transition:border-color .15s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.field textarea{min-height:68px;resize:vertical}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}
+.hint{font-size:12px;color:var(--muted)}
+input[type=range]{accent-color:var(--accent);padding:0!important;border:0!important;box-shadow:none!important}
+
+/* ---------- Progression & couleurs de catégories ---------- */
+.bar{position:relative;height:9px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;left:0;background:var(--bc,var(--accent));border-radius:99px;transition:width .35s cubic-bezier(.22,1,.36,1)}
+.bar i.pl{background:var(--bc,var(--accent));opacity:.28;border-radius:0}
+.goal{display:flex;flex-direction:column;gap:6px}
+.goal .gh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:600;font-size:13.5px}
+.goal .gh span:last-child{font-size:12px;color:var(--muted);font-weight:500}
+.c-fr{--bc:var(--c-fr)}.c-en{--bc:var(--c-en)}.c-ai{--bc:var(--c-ai)}.c-sport{--bc:var(--c-sport)}.c-other{--bc:var(--c-other)}.c-rattrapage{--bc:var(--c-rattrapage)}.c-full{--bc:var(--course)}
+.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;color:var(--bc);background:color-mix(in srgb,var(--bc) 14%,transparent);flex:none}
+.dotc{width:9px;height:9px;border-radius:50%;background:var(--bc,var(--accent));flex:none;display:inline-block}
+
+/* ---------- Accueil (Hero + Anneau SVG + Ruban 7 jours) ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--ks,var(--surface)) 55%,var(--surface)) 0%,var(--surface) 68%)}
+.hero-left{display:flex;align-items:center;gap:20px;min-width:0}
+.ring-wrap{position:relative;width:108px;height:108px;flex:none}
+.ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--line);stroke-width:8}
+.ring-fg{fill:none;stroke:var(--k,var(--accent));stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .5s ease}
+.ring-lbl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring-lbl b{font-family:var(--f-mono);font-size:18px;line-height:1;font-variant-numeric:tabular-nums}
+.ring-lbl span{font-size:10px;font-weight:600;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.04em}
+.hero .lab{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.cd{font-family:var(--f-mono);font-weight:600;font-size:clamp(26px,4.2vw,40px);letter-spacing:-.025em;line-height:1.1;margin:3px 0}
+.hero h2{font-size:21px}
+.tip-box{margin-top:12px;padding:10px 12px;border-radius:11px;background:var(--surface);border:1px solid var(--line);font-size:12.5px;display:flex;align-items:flex-start;gap:9px}
+.tip-box .ic{width:16px;height:16px;color:var(--accent);margin-top:2px}
+.free-pill{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:4px 10px;border-radius:999px;background:var(--rest-soft);color:var(--rest);font-size:12px;font-weight:600}
+
+.strip7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.s7{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:13px;border:1px solid var(--line);background:var(--ks,var(--surface));cursor:pointer;text-align:center;transition:transform .12s,border-color .15s}
+.s7:hover{transform:translateY(-2px);border-color:var(--k,var(--accent))}
+.s7.today{border-color:var(--fg);box-shadow:0 0 0 1px var(--fg)}
+.s7 .dname{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.s7 .dnum{font-family:var(--f-head);font-size:19px;font-weight:700;line-height:1.1}
+.s7 .dkind{font-size:11px;font-weight:700;color:var(--k)}
+.s7 .ddots{display:flex;align-items:center;gap:4px;min-height:12px;font-size:10.5px;font-weight:700;color:var(--muted)}
+
+.alert{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:11px;font-size:13px;width:100%;text-align:left;border:1px solid transparent;cursor:pointer;transition:filter .15s,transform .1s}
+.alert:hover{filter:brightness(.97);transform:translateX(2px)}
+.alert .ic{width:17px;height:17px;margin-top:1px}
+.alert.danger{background:var(--danger-soft);color:var(--danger);border-color:color-mix(in srgb,var(--danger) 18%,transparent)}
+.alert.warn{background:var(--warn-soft);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 18%,transparent)}
+.alert.info{background:var(--info-soft);color:var(--info);border-color:color-mix(in srgb,var(--info) 18%,transparent)}
+.alert > span:not(.arr){color:var(--fg);flex:1;min-width:0}
+.alert .arr{color:var(--muted);font-size:15px;flex:none;line-height:1}
+
+.banner{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-radius:12px;background:var(--warn-soft);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 25%,transparent);font-weight:600;font-size:13px}
+.banner.danger{background:var(--danger-soft);color:var(--danger);border-color:color-mix(in srgb,var(--danger) 25%,transparent)}
+.banner.install{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+
+/* ---------- KPI cards ---------- */
+.kpi{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.kpi span{font-size:12px;color:var(--muted);font-weight:500}
+.kpi b{font-family:var(--f-head);font-size:26px;line-height:1.12;font-variant-numeric:tabular-nums}
+.kpi small{font-size:11.5px;color:var(--muted)}
+
+/* ---------- Activités ---------- */
+.act{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:11px;background:var(--surface3);border:1px solid var(--line2);transition:border-color .15s,background .15s,opacity .15s}
+.act:hover{border-color:var(--line)}
+.act.draggable{cursor:grab}
+.act.draggable:active{cursor:grabbing;opacity:.7}
+.act.done b{text-decoration:line-through;color:var(--muted)}
+.act.skipped{opacity:.52}
+.act.bad{border-color:var(--danger);background:var(--danger-soft)}
+.act-b{display:flex;flex-direction:column;min-width:0;flex:1}
+.act-b b{font-weight:600;font-size:13.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.act-b span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chk{width:23px;height:23px;border-radius:7px;border:2px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;flex:none;color:#fff;padding:0;transition:background .15s,border-color .15s,transform .12s}
+.chk:hover{border-color:var(--rest)}
+.act.done .chk{background:var(--rest);border-color:var(--rest);animation:pop .2s ease}
+@keyframes pop{0%{transform:scale(.85)}55%{transform:scale(1.12)}100%{transform:scale(1)}}
+.chk .ic{width:14px;height:14px;stroke-width:3}
+
+/* ---------- Frise 24 h ---------- */
+.tl{position:relative;height:24px;border-radius:8px;background:var(--surface2);overflow:hidden;margin-top:8px;border:1px solid var(--line2)}
+.tl i{position:absolute;top:0;bottom:0;display:block}
+.tl .t-sleep{background:repeating-linear-gradient(135deg,transparent 0 4px,color-mix(in srgb,var(--muted) 28%,transparent) 4px 6px)}
+.tl .t-day{background:var(--day)}
+.tl .t-night{background:var(--night)}
+.tl .t-course{background:var(--course);top:3px;bottom:3px;border-radius:4px}
+.tl .t-act{top:5px;bottom:5px;border-radius:4px;background:var(--bc);box-shadow:0 0 0 1.5px var(--surface)}
+.tl .t-now{width:2.5px;background:var(--danger);top:0;bottom:0;z-index:3}
+.tl-ax{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:3px;background:var(--k,var(--muted));display:inline-block}
+
+/* ---------- Calendrier ---------- */
+.mhead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.mhead h2{flex:1;text-transform:capitalize}
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.mdow{font-size:11px;font-weight:700;color:var(--muted);text-align:center;text-transform:uppercase;letter-spacing:.05em;padding-bottom:3px}
+.cell{display:flex;flex-direction:column;gap:2px;min-height:80px;padding:7px 8px;border-radius:11px;border:1px solid transparent;background:var(--ks,var(--surface2));cursor:pointer;text-align:left;min-width:0;position:relative;overflow:hidden;transition:transform .12s,border-color .12s}
+.cell:hover{border-color:var(--k);transform:translateY(-1px)}
+.cell .n{font-weight:700;font-size:13px}
+.cell .s{font-size:11px;font-weight:700;color:var(--k);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell .ft{display:flex;align-items:center;gap:5px;margin-top:auto;font-size:11px;color:var(--muted)}
+.cell .ft em{font-style:normal;font-weight:700;color:var(--fg)}
+.cell.out{opacity:.38}
+.cell.today{border-color:var(--fg);box-shadow:0 0 0 1px var(--fg)}
+.cdot{width:9px;height:9px;border-radius:50%;background:var(--rest);display:inline-block}
+.cdot.conflict{background:var(--danger);box-shadow:0 0 0 2px var(--danger-soft)}
+.cdot.afterNight{background:var(--recov)}
+.ndot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;margin-left:auto}
+
+.ratio-bar{display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px;margin-top:12px}
+.ratio-bar i{display:block;height:100%}
+
+.ymonths{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.ym h3,.ym>button{text-transform:capitalize;margin-bottom:8px;cursor:pointer;background:none;border:0;padding:0;text-align:left;font-size:14px;font-family:var(--f-head);font-weight:700;color:var(--fg)}
+.ym>button:hover{color:var(--accent)}
+.ymg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.mini{aspect-ratio:1;border-radius:4px;background:var(--k);border:0;padding:0;cursor:pointer;opacity:.92;display:block;transition:transform .1s,opacity .1s}
+.mini:hover{transform:scale(1.18);opacity:1;z-index:2;position:relative}
+.mini.blank{background:none;cursor:default;pointer-events:none}
+.mini.today{outline:2px solid var(--fg);outline-offset:1px}
+
+/* ---------- Graphiques SVG & Tableaux ---------- */
+.svg-chart{width:100%;height:auto;display:block;overflow:visible}
+.chart-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-top:8px}
+.chart-legend span{display:inline-flex;align-items:center;gap:6px}
+.chart-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+.donut-wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.donut-box{position:relative;width:132px;height:132px;flex:none}
+.donut-box svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut-lbl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut-lbl b{font-family:var(--f-head);font-size:24px;line-height:1}
+.donut-lbl span{font-size:11px;color:var(--muted);margin-top:2px}
+
+.stat{display:flex;flex-direction:column;gap:2px}
+.stat b{font-family:var(--f-head);font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th,.tbl td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line2);white-space:nowrap}
+.tbl th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.tbl tfoot td{font-weight:700;border-top:2px solid var(--line);border-bottom:0;background:var(--surface3)}
+.tbl tbody tr:hover{background:var(--surface3)}
+.scroll-x{overflow-x:auto}
+
+.sess{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--surface3);border:1px solid var(--line2)}
+.sess.conflict{background:var(--danger-soft);border-color:color-mix(in srgb,var(--danger) 28%,transparent)}
+.sess h3{font-size:14px}
+.empty{padding:24px;text-align:center;color:var(--muted);border:1.5px dashed var(--line);border-radius:13px;font-size:13px}
+
+.weekgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.daycard{display:flex;flex-direction:column;gap:10px;transition:border-color .15s,background .15s}
+.daycard.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
+.daycard.drag-over{border:2px dashed var(--accent);background:var(--accent-soft)}
+
+/* Énergie 1..5 */
+.energy{display:inline-flex;gap:4px}
+.energy button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:12px;font-weight:700;cursor:pointer;color:var(--muted);padding:0}
+.energy button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+
+/* ---------- Perso: mini-anneaux ---------- */
+.mini-ring{position:relative;width:54px;height:54px;flex:none}
+.mini-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.mini-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:11.5px;font-family:var(--f-mono);font-weight:600}
+
+/* ---------- Minuteur Focus ---------- */
+.focus-dial{position:relative;width:210px;height:210px;margin:8px auto}
+.focus-dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.focus-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.focus-center .time{font-family:var(--f-mono);font-size:40px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.focus-center .lbl{font-size:12px;color:var(--muted);margin-top:6px;font-weight:600}
+
+/* ---------- Modales & Palette ---------- */
+.ov{position:fixed;inset:0;background:rgba(7,11,19,.56);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:max(18px,env(safe-area-inset-top,0px)) 16px 18px;overflow-y:auto;z-index:60;animation:fadeIn .15s ease-out}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{background:var(--surface);border:1px solid var(--line);border-radius:20px;width:100%;max-width:560px;padding:22px;box-shadow:var(--shadow-lg);margin-block:auto;display:flex;flex-direction:column;gap:14px;min-width:0;animation:scaleIn .18s cubic-bezier(.22,1,.36,1)}
+@keyframes scaleIn{from{opacity:0;transform:scale(.96) translateY(6px)}to{opacity:1;transform:none}}
+.modal.wide{max-width:720px}
+.modal-h{display:flex;align-items:center;gap:10px}
+.modal-h h2{flex:1}
+.errs{display:flex;flex-direction:column;gap:6px}
+textarea.code{font-family:var(--f-mono);font-size:11.5px;min-height:220px}
+
+.cmd-input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface3);font-size:15px}
+.cmd-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.cmd-list{display:flex;flex-direction:column;gap:4px;max-height:320px;overflow-y:auto}
+.cmd-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:0;background:none;cursor:pointer;text-align:left;width:100%;font-weight:500}
+.cmd-item:hover,.cmd-item:focus{background:var(--accent-soft);color:var(--fg)}
+.cmd-item .ic{width:17px;height:17px;color:var(--muted)}
+.cmd-item span.hint{margin-left:auto}
+
+.toasts{position:fixed;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:8px;z-index:90;pointer-events:none;padding-inline:16px}
+.toast{pointer-events:auto;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.28);max-width:520px;display:flex;align-items:center;gap:10px;animation:tin .2s ease-out}
+.toast.warn{background:var(--warn);color:#fff}
+.toast.err{background:var(--danger);color:#fff}
+.toast.ok{background:var(--rest);color:#fff}
+@keyframes tin{from{opacity:0;transform:translateY(10px)}}
+.res{display:flex;gap:8px;font-size:12.5px;align-items:flex-start}
+.res .ok{color:var(--rest);font-weight:700}.res .ko{color:var(--danger);font-weight:700}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:960px){
+  .app{display:block;padding-block:14px 100px}
+  .side{display:none}
+  .bottom{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px max(4px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))}
+  .bnav{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:6px 0;font-size:10px;font-weight:600;color:var(--muted);cursor:pointer;border-radius:10px;min-width:0}
+  .bnav.on{color:var(--accent)}
+  .bnav .bnb{position:absolute;top:2px;right:calc(50% - 16px);width:8px;height:8px;border-radius:50%;background:var(--danger)}
+  .toasts{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  .top h1{font-size:23px}
+  .hero,.g2,.g3{grid-template-columns:minmax(0,1fr)}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strip7{overflow-x:auto;grid-template-columns:repeat(7,minmax(78px,1fr));padding-bottom:4px;scrollbar-width:none}
+  .strip7::-webkit-scrollbar{display:none}
+}
+@media (max-width:560px){
+  .card{padding:15px}
+  .hero-left{gap:14px}
+  .ring-wrap{width:88px;height:88px}
+  .ring-lbl b{font-size:15px}
+  .mgrid{gap:3px}
+  .cell{min-height:62px;padding:5px 5px}
+  .cell .s{font-size:9.5px}
+  .sess{grid-template-columns:minmax(0,1fr)}
+  .weekgrid,.gauto{grid-template-columns:minmax(0,1fr)}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .g4 .kpi{padding:12px 13px}
+  .g4 .kpi b{font-size:22px}
+  .top-actions .hide-sm{display:none}
+}
+</style>
+</head><body>
+<div id="app"></div>
+<div id="modal"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   MOTEUR — Smart Life Planner v2
+   Fonctions pures : dates UTC sans décalage DST, cycle de rotation 12 h,
+   conflits de cours, validation, planification, créneaux libres, série
+   (streak), export iCalendar (.ics), statistiques, auto-tests.
+   ===================================================================== */
+const E = (function () {
+  'use strict';
+
+  /* ---------- Outils de date ---------- */
+  const pad = n => String(n).padStart(2, '0');
+  const mod = (a, b) => ((a % b) + b) % b;
+  const toDn = s => { const [y, m, d] = s.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / 86400000); };
+  const fromDn = n => { const t = new Date(n * 86400000); return `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())}`; };
+  const parts = n => { const t = new Date(n * 86400000); return { y: t.getUTCFullYear(), m: t.getUTCMonth(), d: t.getUTCDate() }; };
+  const dow = n => new Date(n * 86400000).getUTCDay();            // 0 = dimanche
+  const tmin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+  const mtime = m => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+  const weekStart = n => n - mod(dow(n) + 6, 7);                  // lundi
+  const todayDn = (now = new Date()) => toDn(`${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`);
+  const tsOf = (dn, min) => { const p = parts(dn); return new Date(p.y, p.m, p.d, 0, min, 0, 0); };
+  const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-3);
+  const safeId = s => String(s).replace(/[^a-zA-Z0-9_-]/g, '_');
+
+  const DAYS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+  const DAYS_S = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+  const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  const MONTHS_S = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  const dayLong = n => { const p = parts(n); return `${DAYS[dow(n)]} ${p.d} ${MONTHS[p.m]}`; };
+  const dayShort = n => { const p = parts(n); return `${DAYS_S[dow(n)]} ${p.d}/${pad(p.m + 1)}`; };
+  const fmtH = min => { const h = Math.floor(min / 60), m = Math.round(min % 60); return m ? `${h} h ${pad(m)}` : `${h} h`; };
+
+  const TYPE_LABEL = { fr: 'Français', en: 'Anglais', ai: 'Intelligence artificielle', sport: 'Sport', other: 'Autre', rattrapage: 'Rattrapage Full Stack' };
+  const TYPE_SHORT = { fr: 'FR', en: 'EN', ai: 'IA', sport: 'Sport', other: 'Autre', rattrapage: 'Rattrap.' };
+
+  /* ---------- Cycle de rotation 4 jours ---------- */
+  const PHASE_NAMES = ['Service de jour', 'Repos puis service de nuit', 'Récupération après la nuit', '2e journée de repos'];
+  const PHASE_SHORT = ['Jour', 'Nuit', 'Récup.', 'Repos'];
+
+  function phaseOf(dn, st) {
+    const s = st.settings;
+    return mod(Number(s.refPhase) + (dn - toDn(s.refDate)), 4);
+  }
+  const leavesOn = (dn, st) => st.leaves.filter(l => l.date === fromDn(dn));
+
+  function serviceStarting(dn, st) {
+    const base = ['day', 'night', null, null][phaseOf(dn, st)];
+    const lv = leavesOn(dn, st);
+    const off = lv.find(l => l.kind === 'conge' || l.kind === 'absence');
+    const ren = lv.find(l => l.kind === 'renfort');
+    if (base) return off ? { type: base, cancelled: off.kind } : { type: base };
+    if (ren) return { type: ren.shift === 'night' ? 'night' : 'day', extra: true };
+    return null;
+  }
+  const effService = (dn, st) => { const s = serviceStarting(dn, st); return s && !s.cancelled ? s : null; };
+
+  function absInterval(dn, svc, st) {
+    const s = st.settings;
+    const start = dn * 1440 + tmin(svc.type === 'day' ? s.dayStart : s.nightStart);
+    return { s: start, e: start + Number(s.shiftHours) * 60 };
+  }
+
+  function busy(dn, st) {
+    const lo = dn * 1440, hi = lo + 1440, res = [];
+    for (const d of [dn - 1, dn]) {
+      const svc = effService(d, st);
+      if (!svc) continue;
+      const iv = absInterval(d, svc, st);
+      const a = Math.max(iv.s, lo), b = Math.min(iv.e, hi);
+      if (b > a) res.push({ s: a - lo, e: b - lo, type: svc.type, spill: d < dn, extra: !!svc.extra });
+    }
+    return res;
+  }
+
+  function dayInfo(dn, st) {
+    const own = effService(dn, st);
+    const raw = serviceStarting(dn, st);
+    const b = busy(dn, st);
+    const spill = b.some(x => x.spill);
+    const phase = phaseOf(dn, st);
+    let kind = 'rest';
+    if (own) kind = own.type === 'day' ? 'day' : 'prenight';
+    else if (spill) kind = 'recovery';
+    let label, short;
+    if (kind === 'day') { label = own.extra ? 'Renfort — service de jour' : 'Service de jour'; short = own.extra ? 'Renf. J' : 'Jour'; }
+    else if (kind === 'prenight') { label = own.extra ? `Renfort — nuit à ${st.settings.nightStart}` : `Repos puis nuit à ${st.settings.nightStart}`; short = own.extra ? 'Renf. N' : 'Nuit'; }
+    else if (kind === 'recovery') { label = 'Récupération après la nuit'; short = 'Récup.'; }
+    else if (raw && raw.cancelled) { label = raw.cancelled === 'conge' ? 'Congé' : 'Absence'; short = raw.cancelled === 'conge' ? 'Congé' : 'Absent'; }
+    else if (phase === 3) { label = '2e journée de repos'; short = 'Repos 2'; }
+    else { label = 'Repos'; short = 'Repos'; }
+    return { dn, date: fromDn(dn), phase, kind, label, short, own, cancelled: raw && raw.cancelled ? raw.cancelled : null, busy: b, leaves: leavesOn(dn, st) };
+  }
+
+  function services(from, to, st) {
+    const out = [];
+    for (let d = from; d <= to; d++) {
+      const s = effService(d, st);
+      if (!s) continue;
+      const iv = absInterval(d, s, st);
+      out.push({ dn: d, type: s.type, extra: !!s.extra, start: tsOf(d, iv.s - d * 1440), end: tsOf(d, iv.e - d * 1440) });
+    }
+    return out;
+  }
+  function serviceStatus(now, st) {
+    const t = todayDn(now);
+    const list = services(t - 3, t + 16, st);
+    const cur = list.find(x => x.start <= now && now < x.end) || null;
+    const prev = [...list].reverse().find(x => x.end <= now) || null;
+    const next = list.find(x => x.start > now) || null;
+    return { cur, prev, next };
+  }
+
+  /* ---------- Cours fixes et conflits ---------- */
+  function coursesOn(dn, st) {
+    return st.settings.courses.filter(c => c.dow === dow(dn)).map(c => ({ date: fromDn(dn), dn, start: c.start, end: c.end, s: tmin(c.start), e: tmin(c.end) }));
+  }
+  function classifyCourse(dn, c, st) {
+    const info = dayInfo(dn, st);
+    const ov = info.busy.find(b => b.s < c.e && b.e > c.s);
+    if (ov) return { cls: 'conflict', reason: ov.type === 'night' ? 'service de nuit' : 'service de jour', info };
+    if (info.kind === 'recovery') return { cls: 'afterNight', reason: 'après un service de nuit', info };
+    const tight = info.busy.some(b => !b.spill && b.type === 'night' && b.s >= c.e && b.s - c.e <= 60);
+    return { cls: 'ok', tight, reason: tight ? 'enchaîne avec le service de nuit' : '', info };
+  }
+  function sessionsInRange(from, to, st) {
+    const out = [];
+    for (let d = from; d <= to; d++) {
+      for (const c of coursesOn(d, st)) {
+        const cl = classifyCourse(d, c, st);
+        const rec = st.sessions[c.date];
+        out.push({ ...c, cls: cl.cls, tight: !!cl.tight, reason: cl.reason, kind: cl.info.kind, status: rec ? rec.status : 'planned', makeup: st.makeups.find(m => m.sessionDate === c.date) || null });
+      }
+    }
+    return out;
+  }
+  function nextCourse(now, st) {
+    const t = todayDn(now);
+    for (let d = t; d <= t + 21; d++) for (const c of coursesOn(d, st)) {
+      if (tsOf(d, c.e) > now) { const cl = classifyCourse(d, c, st); return { ...c, cls: cl.cls, tight: !!cl.tight, reason: cl.reason, status: (st.sessions[c.date] || {}).status || 'planned' }; }
+    }
+    return null;
+  }
+
+  /* ---------- Statut des séances et rattrapages ---------- */
+  function removeMakeup(st, mk) {
+    st.makeups = st.makeups.filter(m => m !== mk);
+    if (mk.activityId) st.activities = st.activities.filter(a => a.id !== mk.activityId);
+  }
+  function setSessionStatus(st, date, status) {
+    st.sessions[date] = { status };
+    const mk = st.makeups.find(m => m.sessionDate === date);
+    if (status === 'absent') {
+      if (!mk) st.makeups.push({ id: uid(), sessionDate: date, status: 'todo', planDate: null, activityId: null });
+      else if (mk.status === 'done') mk.status = mk.activityId ? 'planned' : 'todo';
+    } else if (status === 'makeup') {
+      if (mk) mk.status = 'done'; else st.makeups.push({ id: uid(), sessionDate: date, status: 'done', planDate: null, activityId: null });
+    } else if (mk) removeMakeup(st, mk);
+  }
+  function setActivityStatus(st, act, status) {
+    act.status = status;
+    if (act.makeupId) {
+      const mk = st.makeups.find(m => m.id === act.makeupId);
+      if (mk) {
+        if (status === 'done') { mk.status = 'done'; st.sessions[mk.sessionDate] = { status: 'makeup' }; }
+        else if (mk.status === 'done') { mk.status = 'planned'; st.sessions[mk.sessionDate] = { status: 'absent' }; }
+      }
+    }
+  }
+
+  /* ---------- Règles d'organisation ---------- */
+  const RULES = {
+    day:       { win: [[1290, 1350]], max: 30, cap: 1, sport: false, base: -30 },
+    prenight:  { win: [[540, 720]], max: 60, cap: 1, sport: false, base: -5 },
+    recovery:  { win: [[1050, 1290]], max: 60, cap: 1, sport: 'light', base: -8 },
+    rest:      { win: [[480, 720], [840, 1140], [1140, 1290]], max: 120, cap: 5, sport: true, base: 10 }
+  };
+  const SLEEP = { day: [[1350, 1440]], prenight: [[780, 1110]], recovery: [[570, 1050]], rest: [] };
+  const PREF = { ai: 600, en: 660, fr: 900, sport: 1050, rattrapage: 600 };
+
+  const dur = a => tmin(a.end) - tmin(a.start);
+  const overlap = (a, b, c, d) => a < d && c < b;
+
+  /* ---------- Créneaux libres du jour ---------- */
+  function freeWindows(dn, st, minLen = 30) {
+    const info = dayInfo(dn, st), rule = RULES[info.kind];
+    const occ = [];
+    info.busy.forEach(b => occ.push([b.s - 15, b.e + 15]));
+    coursesOn(dn, st).forEach(c => occ.push([c.s - 15, c.e + 15]));
+    st.activities.forEach(a => { if (a.date === info.date && a.status !== 'skipped') occ.push([tmin(a.start), tmin(a.end)]); });
+    const out = [];
+    for (const [ws, we] of rule.win) {
+      let cur = ws;
+      const blocks = occ.filter(([a, b]) => overlap(ws, we, a, b)).sort((x, y) => x[0] - y[0]);
+      for (const [a, b] of blocks) {
+        if (a > cur && a - cur >= minLen) out.push([cur, Math.min(a, we)]);
+        cur = Math.max(cur, b);
+      }
+      if (we > cur && we - cur >= minLen) out.push([cur, we]);
+    }
+    return out;
+  }
+  function nextFreeSlot(now, st) {
+    const dn = todayDn(now), curMin = now.getHours() * 60 + now.getMinutes();
+    const wins = freeWindows(dn, st, 30);
+    for (const [s, e] of wins) {
+      if (e > curMin + 20) return { dn, s: Math.max(s, Math.ceil(curMin / 15) * 15), e };
+    }
+    const next = freeWindows(dn + 1, st, 30);
+    return next.length ? { dn: dn + 1, s: next[0][0], e: next[0][1] } : null;
+  }
+
+  /* ---------- Validation ---------- */
+  function validateActivity(act, st, ignoreId) {
+    const errors = [], warnings = [];
+    const dn = toDn(act.date), s = tmin(act.start), e = tmin(act.end);
+    if (!(e > s)) { errors.push("L'heure de fin doit être après l'heure de début."); return { errors, warnings }; }
+    const info = dayInfo(dn, st);
+    const w = info.busy.find(b => overlap(s, e, b.s, b.e));
+    if (w) errors.push(`Chevauche un ${w.type === 'night' ? 'service de nuit' : 'service de jour'} (${mtime(w.s)}–${mtime(w.e)}).`);
+    const c = coursesOn(dn, st).find(c => overlap(s, e, c.s, c.e));
+    if (c) errors.push(`Chevauche le cours Full Stack (${c.start}–${c.end}).`);
+    st.activities.filter(a => a.id !== ignoreId && a.date === act.date && a.status !== 'skipped')
+      .filter(a => overlap(s, e, tmin(a.start), tmin(a.end)))
+      .forEach(a => warnings.push(`Chevauche « ${a.title} » (${a.start}–${a.end}).`));
+    (SLEEP[info.kind] || []).forEach(([a, b]) => { if (overlap(s, e, a, b)) warnings.push('Tombe pendant la période de sommeil conseillée.'); });
+    if (act.type === 'sport') {
+      if (info.kind === 'recovery') warnings.push('Sport intensif déconseillé juste après un service de nuit.');
+      if (info.kind === 'prenight') warnings.push('Évitez le sport la veille du service de nuit.');
+      if (info.kind === 'day') warnings.push('Évitez le sport un jour de service.');
+    }
+    if (info.kind === 'day' && e - s > 30) warnings.push('Jour de service : privilégier le repos et des activités très courtes.');
+    return { errors, warnings };
+  }
+
+  /* ---------- Planificateur ---------- */
+  function occupied(dn, st) {
+    const info = dayInfo(dn, st), occ = [];
+    info.busy.forEach(b => occ.push([b.s - 15, b.e + 15]));
+    coursesOn(dn, st).forEach(c => occ.push([c.s - 15, c.e + 15]));
+    st.activities.forEach(a => { if (a.date === info.date && a.status !== 'skipped') occ.push([tmin(a.start), tmin(a.end)]); });
+    return { info, occ };
+  }
+  const countOnDay = (dn, st) => st.activities.filter(a => a.date === fromDn(dn) && a.status !== 'skipped').length;
+
+  function candidates(dn, type, minutes, st, ignoreCap) {
+    const { info, occ } = occupied(dn, st), rule = RULES[info.kind], out = [];
+    if (type === 'sport' && !rule.sport) return out;
+    if (minutes > rule.max) return out;
+    if (!ignoreCap && countOnDay(dn, st) >= rule.cap) return out;
+    for (const [ws, we] of rule.win) {
+      for (let s = ws; s + minutes <= we; s += 30) {
+        if (!occ.some(([a, b]) => overlap(s, s + minutes, a, b))) out.push({ dn, start: s, end: s + minutes, kind: info.kind, rule });
+      }
+    }
+    return out;
+  }
+  function score(c, type, st) {
+    const same = st.activities.some(a => a.date === fromDn(c.dn) && a.type === type && a.status !== 'skipped');
+    let sc = c.rule.base - countOnDay(c.dn, st) * 9 - (same ? (type === 'sport' ? 40 : 14) : 0) - Math.abs(c.start - (PREF[type] || 600)) / 30;
+    if (type === 'ai' && c.kind === 'rest') sc += 12;
+    if (type === 'sport') sc += c.kind === 'rest' ? 8 : (c.kind === 'recovery' ? -20 : 0);
+    return sc;
+  }
+  function bestSlot(st, from, to, type, minutes, ignoreCap) {
+    let best = null;
+    for (let d = from; d <= to; d++) for (const c of candidates(d, type, minutes, st, ignoreCap)) {
+      const sc = score(c, type, st);
+      if (!best || sc > best.sc + 1e-9) best = { ...c, sc };
+    }
+    return best;
+  }
+  function makeActivity(st, c, type, extra) {
+    const light = type === 'sport' && c.kind === 'recovery';
+    return { id: uid(), date: fromDn(c.dn), start: mtime(c.start), end: mtime(c.end), type, title: TYPE_LABEL[type] + (light ? ' (léger)' : ''), notes: '', status: 'planned', auto: true, locked: false, ...(extra || {}) };
+  }
+
+  function planWeek(st, weekDn, today, replace = true) {
+    const from = Math.max(weekDn, today), to = weekDn + 6, added = [], short = [];
+    if (from > to) return { added, short };
+    if (replace) st.activities = st.activities.filter(a => { const d = toDn(a.date); return !(a.auto && a.status === 'planned' && !a.makeupId && d >= from && d <= to); });
+    const wk = st.activities.filter(a => { const d = toDn(a.date); return d >= weekDn && d <= to && a.status !== 'skipped'; });
+    const have = t => wk.filter(a => a.type === t && (a.status === 'done' || (a.status === 'planned' && toDn(a.date) >= today)));
+    const g = st.settings.goals;
+    const sportNeed = Math.max(0, Number(g.sport) - have('sport').length);
+    const need = {};
+    ['ai', 'fr', 'en'].forEach(t => { need[t] = Math.max(0, Math.round(Number(g[t]) * 60 - have(t).reduce((s, a) => s + dur(a), 0))); });
+    for (let i = 0; i < sportNeed; i++) {
+      const c = bestSlot(st, from, to, 'sport', Number(st.settings.sportMin));
+      if (c) { const a = makeActivity(st, c, 'sport'); st.activities.push(a); added.push(a); }
+      else short.push({ type: 'sport', count: 1 });
+    }
+    const chunk = Number(st.settings.actMin) || 60;
+    ['ai', 'fr', 'en'].forEach(t => {
+      while (need[t] > 0) {
+        let m = Math.min(chunk, need[t]);
+        let c = bestSlot(st, from, to, t, m);
+        if (!c && m > 30) { m = 30; c = bestSlot(st, from, to, t, m); }
+        if (!c) { short.push({ type: t, min: need[t] }); break; }
+        const a = makeActivity(st, c, t); st.activities.push(a); added.push(a); need[t] -= m;
+      }
+    });
+    return { added, short };
+  }
+  function planWeeks(st, firstWeek, n, today, replace = true) {
+    const all = { added: [], short: [] };
+    for (let i = 0; i < n; i++) { const r = planWeek(st, firstWeek + 7 * i, today, replace); all.added.push(...r.added); all.short.push(...r.short.map(s => ({ ...s, week: firstWeek + 7 * i }))); }
+    return all;
+  }
+  function reconcile(st, today) {
+    const before = st.activities.length;
+    st.activities = st.activities.filter(a => !(a.auto && a.status === 'planned' && toDn(a.date) >= today && validateActivity(a, st, a.id).errors.length));
+    return before - st.activities.length;
+  }
+  function proposeMakeupSlot(st, mk, today) {
+    const sd = toDn(mk.sessionDate);
+    const c = st.settings.courses.find(c => c.dow === dow(sd)) || st.settings.courses[0];
+    const minutes = c ? (tmin(c.end) - tmin(c.start)) : 120;
+    return bestSlot(st, Math.max(today, sd + 1), Math.max(today, sd + 1) + 28, 'rattrapage', minutes, true);
+  }
+
+  /* ---------- Progression, Série & Statistiques ---------- */
+  function weekProgress(st, weekDn) {
+    const to = weekDn + 6, g = st.settings.goals;
+    const acts = st.activities.filter(a => { const d = toDn(a.date); return d >= weekDn && d <= to; });
+    const res = {};
+    ['fr', 'en', 'ai'].forEach(t => {
+      const m = ty => acts.filter(a => a.type === t && a.status === ty).reduce((s, a) => s + dur(a), 0);
+      res[t] = { done: m('done'), planned: m('planned'), goal: Number(g[t]) * 60 };
+    });
+    const c = ty => acts.filter(a => a.type === 'sport' && a.status === ty).length;
+    res.sport = { done: c('done'), planned: c('planned'), goal: Number(g.sport) };
+    const sess = sessionsInRange(weekDn, to, st);
+    res.fullstack = {
+      done: sess.filter(x => x.status === 'present' || x.status === 'makeup').reduce((s, x) => s + (x.e - x.s), 0),
+      goal: st.settings.courses.reduce((s, c) => s + tmin(c.end) - tmin(c.start), 0),
+      sessions: sess
+    };
+    return res;
+  }
+  function monthProgress(st, y, m) {
+    const from = toDn(`${y}-${pad(m + 1)}-01`), days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(), to = from + days - 1;
+    const g = st.settings.goals, acts = st.activities.filter(a => { const d = toDn(a.date); return d >= from && d <= to && a.status === 'done'; });
+    const res = { days };
+    ['fr', 'en', 'ai'].forEach(t => { res[t] = { done: acts.filter(a => a.type === t).reduce((s, a) => s + dur(a), 0), goal: Math.round(Number(g[t]) * 60 * days / 7) }; });
+    res.sport = { done: acts.filter(a => a.type === 'sport').length, goal: Math.round(Number(g.sport) * days / 7) };
+    return res;
+  }
+  function workStats(st, from, to) {
+    const r = { day: 0, night: 0, extra: 0, conge: 0, absence: 0, hours: 0, dayHours: 0, nightHours: 0, rest: 0, weekends: 0 };
+    const sh = Number(st.settings.shiftHours);
+    for (let d = from; d <= to; d++) {
+      const raw = serviceStarting(d, st);
+      if (raw && raw.cancelled) { r[raw.cancelled]++; continue; }
+      if (raw) {
+        r[raw.type]++;
+        if (raw.type === 'day') r.dayHours += sh; else r.nightHours += sh;
+        if (raw.extra) r.extra++;
+        r.hours += sh;
+        const dw = dow(d);
+        if (dw === 0 || dw === 6) r.weekends++;
+      } else r.rest++;
+    }
+    return r;
+  }
+  function computeStreak(st, today) {
+    const doneDays = new Set(st.activities.filter(a => a.status === 'done').map(a => toDn(a.date)));
+    Object.entries(st.sessions).forEach(([date, s]) => { if (s.status === 'present' || s.status === 'makeup') doneDays.add(toDn(date)); });
+    let streak = 0;
+    let cur = doneDays.has(today) ? today : today - 1;
+    while (doneDays.has(cur)) { streak++; cur--; }
+    return streak;
+  }
+
+  /* ---------- Alertes ---------- */
+  function computeAlerts(st, today, horizon = 21) {
+    const al = [];
+    const lvl = { danger: 0, warn: 1, info: 2 };
+    sessionsInRange(today, today + horizon, st).forEach(x => {
+      if (x.status === 'absent' || x.status === 'makeup') return;
+      const lab = `${dayLong(x.dn)} ${x.start}–${x.end}`;
+      if (x.cls === 'conflict') al.push({ level: 'danger', kind: 'conflict', dn: x.dn, text: `Cours en conflit avec le ${x.reason} : ${lab}.`, date: x.date });
+      else if (x.cls === 'afterNight') al.push({ level: 'warn', kind: 'afterNight', dn: x.dn, text: `Cours après un service de nuit : ${lab}. Priorité au sommeil.`, date: x.date });
+      else if (x.tight) al.push({ level: 'info', kind: 'tight', dn: x.dn, text: `Cours ${lab} : le service de nuit commence à la sortie.`, date: x.date });
+    });
+    st.activities.forEach(a => {
+      if (a.status !== 'planned' || toDn(a.date) < today) return;
+      const v = validateActivity(a, st, a.id);
+      if (v.errors.length) al.push({ level: 'danger', kind: 'activity', dn: toDn(a.date), actId: a.id, text: `« ${a.title} » le ${dayShort(toDn(a.date))} : ${v.errors[0]}`, date: a.date });
+    });
+    const todo = st.makeups.filter(m => m.status !== 'done');
+    if (todo.length) al.push({ level: 'warn', kind: 'makeups', dn: today, text: `${todo.length} cours à rattraper.` });
+    sessionsInRange(Math.max(today - 28, st.settings.since ? toDn(st.settings.since) : -1e9), today - 1, st).filter(x => x.status === 'planned').forEach(x =>
+      al.push({ level: 'info', kind: 'unrecorded', dn: x.dn, text: `Présence à renseigner : cours du ${dayShort(x.dn)}${x.cls === 'conflict' ? ` (conflit avec le ${x.reason})` : ''}.`, date: x.date }));
+    const wp = weekProgress(st, weekStart(today));
+    ['fr', 'en', 'ai'].forEach(t => {
+      const lack = wp[t].goal - wp[t].done - wp[t].planned;
+      if (lack > 0) al.push({ level: 'info', kind: 'goal', dn: today, text: `${TYPE_LABEL[t]} : ${fmtH(lack)} non planifiées cette semaine.` });
+    });
+    const lackS = wp.sport.goal - wp.sport.done - wp.sport.planned;
+    if (lackS > 0) al.push({ level: 'info', kind: 'goal', dn: today, text: `Sport : ${lackS} séance(s) non planifiée(s) cette semaine.` });
+    return al.sort((a, b) => lvl[a.level] - lvl[b.level] || a.dn - b.dn);
+  }
+
+  /* ---------- Grille mensuelle ---------- */
+  function monthGrid(y, m) {
+    const first = toDn(`${y}-${pad(m + 1)}-01`), last = first + new Date(Date.UTC(y, m + 1, 0)).getUTCDate() - 1;
+    const out = []; for (let d = weekStart(first); d <= weekStart(last) + 6; d++) out.push(d);
+    return { first, last, days: out };
+  }
+
+  /* ---------- Export iCalendar (.ics) ---------- */
+  function icsStamp(d) {
+    return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+  }
+  const icsEsc = s => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  function exportICS(st, fromDnVal, days = 90) {
+    const lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Smart Life Planner//FR',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'X-WR-CALNAME:Smart Life Planner'
+    ];
+    const nowStamp = icsStamp(new Date());
+    const to = fromDnVal + days - 1;
+
+    services(fromDnVal, to, st).forEach(sv => {
+      const uidS = `slp-shift-${fromDn(sv.dn)}-${sv.type}@smartlifeplanner`;
+      const sum = (sv.type === 'night' ? 'Service de nuit' : 'Service de jour') + (sv.extra ? ' (renfort)' : '');
+      lines.push('BEGIN:VEVENT', `UID:${uidS}`, `DTSTAMP:${nowStamp}`, `DTSTART:${icsStamp(sv.start)}`, `DTEND:${icsStamp(sv.end)}`, `SUMMARY:${icsEsc(sum)}`, 'CATEGORIES:TRAVAIL', 'END:VEVENT');
+    });
+    sessionsInRange(fromDnVal, to, st).forEach(cs => {
+      const start = tsOf(cs.dn, cs.s), end = tsOf(cs.dn, cs.e);
+      const tag = cs.cls === 'conflict' ? ' [CONFLIT]' : (cs.cls === 'afterNight' ? ' [APRÈS NUIT]' : '');
+      lines.push('BEGIN:VEVENT', `UID:slp-course-${cs.date}-${cs.start.replace(':', '')}@smartlifeplanner`, `DTSTAMP:${nowStamp}`, `DTSTART:${icsStamp(start)}`, `DTEND:${icsStamp(end)}`, `SUMMARY:${icsEsc('Cours Full Stack' + tag)}`, 'CATEGORIES:FORMATION', 'END:VEVENT');
+    });
+    st.activities.filter(a => { const d = toDn(a.date); return d >= fromDnVal && d <= to && a.status !== 'skipped'; }).forEach(a => {
+      const d = toDn(a.date), start = tsOf(d, tmin(a.start)), end = tsOf(d, tmin(a.end));
+      lines.push('BEGIN:VEVENT', `UID:slp-act-${a.id}@smartlifeplanner`, `DTSTAMP:${nowStamp}`, `DTSTART:${icsStamp(start)}`, `DTEND:${icsStamp(end)}`, `SUMMARY:${icsEsc(a.title)}`, `DESCRIPTION:${icsEsc(a.notes || TYPE_LABEL[a.type])}`, `CATEGORIES:${icsEsc(TYPE_SHORT[a.type])}`, 'END:VEVENT');
+    });
+    lines.push('END:VCALENDAR');
+    return lines.join('\r\n');
+  }
+
+  /* ---------- Auto-tests ---------- */
+  function selfTest() {
+    const res = [];
+    const ok = (name, cond, info) => res.push({ name, ok: !!cond, info: cond ? '' : String(info === undefined ? '' : info) });
+    const mk = (ref, phase) => ({
+      settings: { configured: true, refDate: ref, refPhase: phase, dayStart: '09:00', nightStart: '21:00', shiftHours: 12,
+        courses: [{ dow: 1, start: '19:00', end: '21:00' }, { dow: 2, start: '19:00', end: '21:00' }],
+        goals: { fr: 2, en: 2, ai: 2, sport: 2 }, sportMin: 60, actMin: 60 },
+      activities: [], sessions: {}, makeups: [], leaves: [], journal: {}, modules: []
+    });
+    const kinds = (st, a, n) => { const o = []; for (let i = 0; i < n; i++) o.push(dayInfo(toDn(a) + i, st).kind); return o.join(','); };
+
+    // Dates
+    ok('Aller-retour des dates sur 6 ans', (() => { for (let n = toDn('2024-01-01'); n < toDn('2030-01-01'); n++) if (toDn(fromDn(n)) !== n) return false; return true; })());
+    ok('Lundi 2026-01-05', dow(toDn('2026-01-05')) === 1);
+    ok('Début de semaine (dimanche → lundi précédent)', fromDn(weekStart(toDn('2026-01-11'))) === '2026-01-05');
+    ok('Changement d\'heure d\'été sans décalage de jour', toDn('2026-03-30') - toDn('2026-03-29') === 1);
+    ok('Année bissextile (29 février 2028)', fromDn(toDn('2028-02-28') + 1) === '2028-02-29');
+
+    // Cycle
+    let st = mk('2026-01-05', 0);
+    ok('Cycle jour → nuit → récup → repos 2 → jour', kinds(st, '2026-01-05', 9) === 'day,prenight,recovery,rest,day,prenight,recovery,rest,day');
+    ok('Service de jour dure 09:00–21:00', (() => { const b = busy(toDn('2026-01-05'), st); return b.length === 1 && b[0].s === 540 && b[0].e === 1260; })());
+    ok('Nuit : 21:00–24:00 puis 00:00–09:00 le lendemain', (() => { const a = busy(toDn('2026-01-06'), st), b = busy(toDn('2026-01-07'), st); return a.length === 1 && a[0].s === 1260 && a[0].e === 1440 && b.length === 1 && b[0].s === 0 && b[0].e === 540 && b[0].spill; })());
+    ok('24 h de repos entre le service de jour et la nuit', (() => { const l = services(toDn('2026-01-05'), toDn('2026-01-06'), st); return (l[1].start - l[0].end) === 24 * 3600000; })());
+    ok('Deux journées de repos complètes après la nuit', (() => { const l = services(toDn('2026-01-06'), toDn('2026-01-09'), st); return (l[1].start - l[0].end) === 48 * 3600000; })());
+    st = mk('2026-11-26', 0);
+    ok('Référence un jeudi : le cycle ne dépend pas du lundi', kinds(st, '2026-11-26', 4) === 'day,prenight,recovery,rest');
+    ok('Calcul vers le passé (−1 jour = 2e repos)', dayInfo(toDn('2026-11-25'), st).kind === 'rest' && dayInfo(toDn('2026-11-25'), st).phase === 3);
+    ok('Calcul loin dans le futur (+1000 jours)', dayInfo(toDn('2026-11-26') + 1000, st).phase === 1000 % 4);
+    st = mk('2026-03-10', 1);
+    ok('Référence = jour de nuit : lendemain en récupération', dayInfo(toDn('2026-03-10'), st).kind === 'prenight' && dayInfo(toDn('2026-03-11'), st).kind === 'recovery');
+
+    // Conflits
+    st = mk('2026-01-05', 0);
+    const cl = d => classifyCourse(toDn(d), coursesOn(toDn(d), st)[0], st);
+    ok('Lundi en service de jour → conflit', cl('2026-01-05').cls === 'conflict');
+    ok('Mardi veille de nuit → sans conflit (enchaînement serré)', cl('2026-01-06').cls === 'ok' && cl('2026-01-06').tight === true);
+    ok('Lundi 2e repos → sans conflit', cl('2026-01-12').cls === 'ok' && !cl('2026-01-12').tight);
+    ok('Lundi après une nuit → cours après service de nuit', cl('2026-01-19').cls === 'afterNight');
+    ok('Cours qui finit à 21:00 ne chevauche pas nuit à 21:00', !busy(toDn('2026-01-06'), st).some(b => b.s < 1260 && b.e > 1140));
+
+    // Congés & renforts
+    st = mk('2026-01-05', 0); st.leaves.push({ id: 'a', date: '2026-01-05', kind: 'conge' });
+    ok('Congé : le service du jour est annulé, plus de conflit', dayInfo(toDn('2026-01-05'), st).kind === 'rest' && cl('2026-01-05').cls === 'ok');
+    st = mk('2026-01-05', 0); st.leaves.push({ id: 'b', date: '2026-01-08', kind: 'renfort', shift: 'night' });
+    ok('Renfort de nuit un jour de repos', dayInfo(toDn('2026-01-08'), st).kind === 'prenight' && dayInfo(toDn('2026-01-09'), st).busy.some(b => b.spill));
+
+    // Rattrapage
+    st = mk('2026-01-05', 0);
+    setSessionStatus(st, '2026-01-05', 'absent');
+    ok('Absence → tâche de rattrapage créée sans doublon', (() => { setSessionStatus(st, '2026-01-05', 'absent'); return st.makeups.length === 1 && st.makeups[0].status === 'todo'; })());
+    const slot = proposeMakeupSlot(st, st.makeups[0], toDn('2026-01-05'));
+    ok('Créneau de rattrapage de 2 h proposé hors service', slot && slot.end - slot.start === 120 && validateActivity({ date: fromDn(slot.dn), start: mtime(slot.start), end: mtime(slot.end), type: 'rattrapage', title: 'x' }, st).errors.length === 0);
+    const ra = { id: 'r1', date: fromDn(slot.dn), start: mtime(slot.start), end: mtime(slot.end), type: 'rattrapage', title: 'R', status: 'planned', makeupId: st.makeups[0].id };
+    st.activities.push(ra); st.makeups[0].activityId = 'r1'; st.makeups[0].status = 'planned';
+    setActivityStatus(st, ra, 'done');
+    ok('Rattrapage effectué → séance marquée « rattrapage effectué »', st.makeups[0].status === 'done' && st.sessions['2026-01-05'].status === 'makeup');
+
+    // Validation
+    st = mk('2026-01-05', 0);
+    ok('Activité pendant un service → refusée', validateActivity({ date: '2026-01-05', start: '10:00', end: '11:00', type: 'fr' }, st).errors.length === 1);
+    ok('Activité pendant la fin de la nuit → refusée', validateActivity({ date: '2026-01-07', start: '07:00', end: '08:00', type: 'fr' }, st).errors.length === 1);
+    ok('Activité pendant un cours → refusée', validateActivity({ date: '2026-01-12', start: '19:30', end: '20:30', type: 'fr' }, st).errors.length === 1);
+    ok('Sport après une nuit → avertissement', validateActivity({ date: '2026-01-07', start: '18:00', end: '19:00', type: 'sport' }, st).warnings.length > 0);
+
+    // Planificateur sur 128 semaines (toutes phases & offsets)
+    let bad = '', shortCount = 0, weeks = 0;
+    for (let ph = 0; ph < 4; ph++) for (let off = 0; off < 4; off++) {
+      st = mk('2026-01-05', ph);
+      const w0 = weekStart(toDn('2026-01-05')) + 7 * off;
+      for (let i = 0; i < 8; i++) {
+        const wk = w0 + 7 * i, r = planWeek(st, wk, wk, true); weeks++;
+        shortCount += r.short.length;
+        st.activities.filter(a => { const d = toDn(a.date); return d >= wk && d <= wk + 6; }).forEach(a => {
+          const v = validateActivity(a, st, a.id);
+          if (v.errors.length) bad += `${a.date} ${v.errors[0]} | `;
+          if (v.warnings.some(x => x.startsWith('Chevauche «'))) bad += `${a.date} chevauchement | `;
+          if (a.type === 'sport' && ['day', 'prenight'].includes(dayInfo(toDn(a.date), st).kind)) bad += `${a.date} sport interdit | `;
+        });
+        const wp = weekProgress(st, wk);
+        if (wp.sport.planned !== 2) bad += `${fromDn(wk)} sport=${wp.sport.planned} | `;
+        ['fr', 'en', 'ai'].forEach(t => { if (wp[t].planned !== 120) bad += `${fromDn(wk)} ${t}=${wp[t].planned} | `; });
+      }
+    }
+    ok(`Planning généré sur ${weeks} semaines : zéro conflit, objectifs 100 % atteints`, !bad && shortCount === 0, bad.slice(0, 260) + ' short=' + shortCount);
+
+    // Nouveaux tests v2 : créneaux libres, série, ICS, stats
+    st = mk('2026-01-05', 0);
+    const fwRest = freeWindows(toDn('2026-01-08'), st);
+    ok('Créneaux libres détectés sur une journée de repos', fwRest.length >= 2);
+    const fwDay = freeWindows(toDn('2026-01-05'), st);
+    ok('Créneau court (21h30–22h30) respecté un jour de service', fwDay.length === 1 && fwDay[0][0] === 1290 && fwDay[0][1] === 1350);
+
+    st.activities = [
+      { id: '1', date: '2026-01-08', start: '10:00', end: '11:00', type: 'ai', status: 'done' },
+      { id: '2', date: '2026-01-09', start: '21:30', end: '22:00', type: 'fr', status: 'done' },
+      { id: '3', date: '2026-01-10', start: '10:00', end: '11:00', type: 'en', status: 'done' }
+    ];
+    ok('Calcul de la série (streak = 3 jours)', computeStreak(st, toDn('2026-01-10')) === 3);
+
+    const ws = workStats(st, toDn('2026-01-05'), toDn('2026-01-12'));
+    ok('Statistiques 8 jours : 2 jours, 2 nuits, 48 h, 1 shift week-end', ws.day === 2 && ws.night === 2 && ws.hours === 48 && ws.weekends === 1, JSON.stringify(ws));
+
+    const ics = exportICS(st, toDn('2026-01-05'), 14);
+    ok('Export iCalendar (.ics) valide (VCALENDAR + VEVENT)', ics.startsWith('BEGIN:VCALENDAR') && ics.includes('BEGIN:VEVENT') && ics.includes('END:VCALENDAR'));
+
+    return res;
+  }
+
+  return { pad, mod, toDn, fromDn, parts, dow, tmin, mtime, weekStart, todayDn, tsOf, uid, safeId,
+    DAYS, DAYS_S, MONTHS, MONTHS_S, dayLong, dayShort, fmtH, TYPE_LABEL, TYPE_SHORT,
+    PHASE_NAMES, PHASE_SHORT, phaseOf, serviceStarting, effService, busy, dayInfo, services, serviceStatus,
+    coursesOn, classifyCourse, sessionsInRange, nextCourse, setSessionStatus, setActivityStatus, removeMakeup,
+    RULES, SLEEP, dur, freeWindows, nextFreeSlot, validateActivity, planWeek, planWeeks, reconcile, proposeMakeupSlot,
+    weekProgress, monthProgress, workStats, computeStreak, computeAlerts, monthGrid, exportICS, selfTest };
+})();
+if (typeof module !== 'undefined') module.exports = E;
+
+/* =====================================================================
+   APPLICATION — Smart Life Planner v2
+   État persistant S (localStorage), état UI U, minuteur Focus F.
+   ===================================================================== */
+(function () {
+  'use strict';
+  const KEY = 'slp.v1';
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const T = E.TYPE_LABEL;
+  const pad = E.pad;
+
+  /* ---------- Icônes ---------- */
+  const ICONS = {
+    home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',
+    trend: '<path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/>',
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',
+    moon: '<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',
+    check: '<path d="M5 12l5 5 9-10"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+    trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+    left: '<path d="M15 5l-7 7 7 7"/>',
+    right: '<path d="M9 5l7 7-7 7"/>',
+    alert: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',
+    x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    wand: '<path d="M4 20L16 8M14 4v3M18 8h3M17 3l1 1M20 6l-1-1"/>',
+    copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+    timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6M12 2v3"/>',
+    download: '<path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
+    upload: '<path d="M12 15V3m0 0L8 7m4-4l4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
+    flame: '<path d="M12 2c.5 4-3 6-3 10a5 5 0 0 0 10 0c0-3-2-5-3-7-1 2-2 2-4-3z"/><path d="M9 17a3 3 0 0 0 6 0"/>',
+    play: '<path d="M6 4l14 8-14 8V4z"/>',
+    pause: '<path d="M7 4h3v16H7zM14 4h3v16h-3z"/>',
+    bulb: '<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2z"/>',
+    sparkles: '<path d="M12 3l1.8 4.8L18.5 9.5l-4.7 1.7L12 16l-1.8-4.8L5.5 9.5l4.7-1.7z"/>'
+  };
+  const icon = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
+
+  /* ---------- État ---------- */
+  function defaultState() {
+    return {
+      v: 2,
+      settings: {
+        configured: false, refDate: E.fromDn(E.todayDn()), refPhase: 0, theme: 'auto',
+        dayStart: '09:00', nightStart: '21:00', shiftHours: 12,
+        courses: [{ dow: 1, start: '19:00', end: '21:00' }, { dow: 2, start: '19:00', end: '21:00' }],
+        goals: { fr: 2, en: 2, ai: 2, sport: 2 }, sportMin: 60, actMin: 60,
+        sound: true
+      },
+      activities: [], sessions: {}, makeups: [], leaves: [], journal: {},
+      modules: [
+        'HTML & CSS', 'JavaScript', 'Git & GitHub', 'Backend (Node.js / PHP)',
+        'Bases de données (SQL)', 'API REST', 'Framework front-end (React)', 'Déploiement & projet final'
+      ].map(n => ({ id: E.uid(), name: n, pct: 0 }))
+    };
+  }
+  function migrate(o) {
+    const d = defaultState(), s = o.settings || {};
+    return {
+      ...d, ...o, v: 2,
+      settings: {
+        ...d.settings, ...s,
+        goals: { ...d.settings.goals, ...(s.goals || {}) },
+        courses: s.courses && s.courses.length ? s.courses : d.settings.courses,
+        sound: s.sound !== false
+      },
+      activities: (o.activities || []).map(a => ({ notes: '', ...a })),
+      sessions: o.sessions || {}, makeups: o.makeups || [], leaves: o.leaves || [],
+      journal: o.journal || {}, modules: o.modules || d.modules
+    };
+  }
+  function load() {
+    try { const r = localStorage.getItem(KEY); if (r) return migrate(JSON.parse(r)); } catch (e) {}
+    return defaultState();
+  }
+  let S = load();
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); }
+    catch (e) { toast('Stockage local plein : exportez une sauvegarde.', 'err'); }
+  }
+
+  /* État d'interface */
+  const U = {
+    view: 'home', proSub: 'month', acadSub: 'courses', agSub: 'week',
+    mY: new Date().getFullYear(), mM: new Date().getMonth(), yY: new Date().getFullYear(),
+    weekDn: E.weekStart(E.todayDn()),
+    flt: { q: '', from: '', to: '', type: 'all', status: 'all' },
+    sf: { when: 'future', cls: 'all', status: 'all' },
+    modal: null, resetStep: 0, unlockCourses: false, cmdQ: '',
+    dragId: null, installPrompt: null
+  };
+
+  /* Minuteur de Focus (persistant tant que l'onglet est ouvert) */
+  const F = {
+    mode: 'pomodoro', // 'pomodoro' | 'free'
+    type: 'ai',
+    title: '',
+    durationMin: 25,
+    running: false,
+    startedAt: 0,
+    elapsedBefore: 0, // ms
+    done: false
+  };
+  function focusElapsedMs() { return F.elapsedBefore + (F.running ? Date.now() - F.startedAt : 0); }
+  function focusRemainingMs() { return Math.max(0, F.durationMin * 60000 - focusElapsedMs()); }
+  function fmtTimer(ms) {
+    const s = Math.floor(Math.max(0, ms) / 1000);
+    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    return h ? `${h}:${pad(m)}:${pad(sec)}` : `${pad(m)}:${pad(sec)}`;
+  }
+  function chime() {
+    if (!S.settings.sound) return;
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [523.25, 659.25, 783.99].forEach((freq, i) => {
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = 'sine'; osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.11, ctx.currentTime + i * 0.14 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.14 + 0.45);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * 0.14); osc.stop(ctx.currentTime + i * 0.14 + 0.48);
+      });
+    } catch (e) {}
+  }
+
+  /* ---------- Outils d'affichage ---------- */
+  const kcls = info => info.cancelled ? 'k-conge' : 'k-' + info.kind;
+  const kindChip = info => `<span class="chip ${kcls(info)}">${esc(info.label)}</span>`;
+  const CLS = { conflict: 'Conflit', afterNight: 'Après nuit', ok: 'Sans conflit' };
+  const ST = { planned: 'Prévue', present: 'Présent', absent: 'Absent', makeup: 'Rattrapage effectué' };
+  const AST = { planned: 'À faire', done: 'Terminée', skipped: 'Ignorée' };
+  const bar = (done, planned, goal, cls) => {
+    const g = goal || 1, p = Math.min(100, done / g * 100), q = Math.min(100 - p, planned / g * 100);
+    return `<div class="bar ${cls || ''}"><i style="width:${p.toFixed(1)}%"></i><i class="pl" style="left:${p.toFixed(1)}%;width:${q.toFixed(1)}%"></i></div>`;
+  };
+  const seg = (action, items, cur, extra = '') => `<div class="segc">${items.map(([v, l]) => `<button class="${cur === v ? 'on' : ''} s-${v}" data-a="${action}" data-s="${v}" ${extra}>${esc(l)}</button>`).join('')}</div>`;
+  const tabs = (action, items, cur) => `<div class="tabs" role="tablist">${items.map(([v, l]) => `<button class="tab ${cur === v ? 'on' : ''}" role="tab" aria-selected="${cur === v}" data-a="${action}" data-s="${v}">${esc(l)}</button>`).join('')}</div>`;
+  const byTime = (a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start);
+  const fmtCd = ms => { if (ms < 0) ms = 0; const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60); return (d ? d + ' j ' : '') + pad(h) + ':' + pad(m) + ':' + pad(s % 60); };
+  const clock = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const svcName = t => t === 'night' ? 'Service de nuit' : 'Service de jour';
+
+  function toast(msg, kind, actionLabel, onAction) {
+    const el = document.createElement('div');
+    el.className = 'toast ' + (kind || '');
+    el.setAttribute('role', 'status');
+    const txt = document.createElement('span'); txt.textContent = msg; el.appendChild(txt);
+    if (actionLabel && onAction) {
+      const btn = document.createElement('button');
+      btn.className = 'btn sm'; btn.textContent = actionLabel;
+      btn.style.cssText = 'background:rgba(255,255,255,.18);color:inherit;border-color:rgba(255,255,255,.35);padding:3px 9px';
+      btn.onclick = () => { onAction(); el.remove(); };
+      el.appendChild(btn);
+    }
+    $('#toasts').appendChild(el);
+    setTimeout(() => el.remove(), actionLabel ? 8000 : 4200);
+  }
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function applyTheme() {
+    const t = S.settings.theme;
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    else document.documentElement.removeAttribute('data-theme');
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', isDark() ? '#0B1018' : '#0B7A84');
+  }
+  const isDark = () => S.settings.theme === 'dark' || (S.settings.theme === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+
+  function replan(quiet) {
+    const t = E.todayDn(), removed = E.reconcile(S, t), r = E.planWeeks(S, E.weekStart(t), 4, t, true);
+    save();
+    if (!quiet) planToast(r, removed);
+    return r;
+  }
+  function planToast(r, removed) {
+    const msg = `${r.added.length} activité(s) planifiée(s)${removed ? `, ${removed} retirée(s) car en conflit` : ''}.`;
+    r.short.length ? toast(msg + ' Créneaux libres insuffisants pour tous les objectifs.', 'warn') : toast(msg, 'ok');
+  }
+
+  /* Conseils intelligents selon la phase du cycle */
+  const TIPS = {
+    day: 'Journée de service 12 h : hydratez-vous, préservez votre énergie et limitez l\'étude à 20–30 min de révision légère ce soir.',
+    prenight: 'Veille de nuit : créneau idéal le matin pour apprendre (max 1 h), puis sieste impérative entre 13 h et 18 h 30 avant la prise de service.',
+    recovery: 'Récupération post-nuit : priorité absolue au sommeil jusqu\'à 17 h 30. Privilégiez la marche légère ou des lectures douces en fin de journée.',
+    rest: 'Journée de repos complète : meilleur moment pour le deep work (IA, Full Stack), le rattrapage de cours et une vraie séance de sport.'
+  };
+
+  /* ---------- Composants réutilisables ---------- */
+  function timeline(dn) {
+    const info = E.dayInfo(dn, S), t = E.todayDn(), p = x => (x / 14.4).toFixed(2);
+    const sg = (s, e, cls, title) => `<i class="${cls}" style="left:${p(s)}%;width:${p(e - s)}%" title="${esc(title)}"></i>`;
+    let h = '';
+    (E.SLEEP[info.kind] || []).forEach(([a, b]) => h += sg(a, b, 't-sleep', `Sommeil conseillé ${E.mtime(a)}–${E.mtime(b)}`));
+    info.busy.forEach(b => h += sg(b.s, b.e, 't-' + b.type, `${svcName(b.type)} ${E.mtime(b.s)}–${E.mtime(b.e)}`));
+    E.coursesOn(dn, S).forEach(c => h += sg(c.s, c.e, 't-course', `Cours Full Stack ${c.start}–${c.end}`));
+    S.activities.filter(a => a.date === info.date && a.status !== 'skipped').forEach(a => h += sg(E.tmin(a.start), E.tmin(a.end), 't-act c-' + a.type, `${a.title} (${a.start}–${a.end})`));
+    if (dn === t) { const n = new Date(); h += `<i class="t-now" style="left:${p(n.getHours() * 60 + n.getMinutes())}%" title="Maintenant"></i>`; }
+    return `<div class="tl" aria-hidden="true">${h}</div><div class="tl-ax" aria-hidden="true"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>24 h</span></div>`;
+  }
+  const legend = () => `<div class="legend"><span class="k-day"><i></i>Jour</span><span class="k-prenight"><i></i>Nuit</span><span class="k-recovery"><i></i>Récupération</span><span class="k-rest"><i></i>Repos</span><span style="--k:var(--course)"><i></i>Cours</span><span style="--k:var(--conge)"><i></i>Congé / absence</span></div>`;
+
+  function actRow(a, showDate, draggable = false) {
+    const bad = a.status === 'planned' && E.validateActivity(a, S, a.id).errors.length;
+    const meta = `${showDate ? E.dayShort(E.toDn(a.date)) + ' · ' : ''}${a.start}–${a.end}${a.auto ? ' · auto' : ''}${a.notes ? ' · ' + a.notes : ''}`;
+    return `<div class="act ${a.status} ${bad ? 'bad' : ''} c-${a.type} ${draggable ? 'draggable' : ''}" ${draggable ? `draggable="true" data-drag="${a.id}"` : ''}>
+      <button class="chk" data-a="actToggle" data-id="${a.id}" aria-label="${a.status === 'done' ? 'Marquer à faire' : 'Marquer terminée'}">${a.status === 'done' ? icon('check') : ''}</button>
+      <div class="act-b"><b>${esc(a.title)}</b><span class="mut sm num" title="${esc(a.notes || '')}">${esc(meta)}</span></div>
+      ${a.title.startsWith(T[a.type]) ? '' : `<span class="tag">${esc(E.TYPE_SHORT[a.type] || T[a.type])}</span>`}
+      <button class="ib sm" data-a="actEdit" data-id="${a.id}" aria-label="Modifier">${icon('edit')}</button>
+    </div>`;
+  }
+  function sessionCard(x) {
+    const bk = x.makeup;
+    return `<div class="sess ${x.cls === 'conflict' && x.status === 'planned' ? 'conflict' : ''}">
+      <div class="stack" style="gap:6px">
+        <h3>${E.dayLong(x.dn)} · ${x.start}–${x.end}</h3>
+        <div class="row" style="gap:6px">
+          <span class="chip b-${x.cls}">${CLS[x.cls]}</span>
+          ${x.reason ? `<span class="hint">${esc(x.cls === 'conflict' ? 'pendant le ' + x.reason : x.reason)}</span>` : ''}
+          <span class="chip b-${x.status}">${ST[x.status]}</span>
+          ${bk && bk.status !== 'done' ? `<span class="chip b-todo">Rattrapage ${bk.status === 'planned' ? 'planifié' : 'à planifier'}</span>` : ''}
+        </div>
+      </div>
+      <div class="row" style="gap:8px;justify-content:flex-end">
+        ${x.cls === 'conflict' && x.status === 'planned' ? `<button class="btn sm dng" data-a="sess" data-d="${x.date}" data-s="absent" title="Marquer absent et créer un rattrapage">Absent + rattrapage</button>` : ''}
+        ${seg('sess', Object.entries(ST), x.status, `data-d="${x.date}"`)}
+      </div>
+    </div>`;
+  }
+  function miniRing(pct, color) {
+    const r = 22, c = 2 * Math.PI * r, p = Math.max(0, Math.min(100, pct));
+    return `<div class="mini-ring"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="${r}" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="27" cy="27" r="${r}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c * (1 - p / 100)).toFixed(1)}"/></svg><b class="num">${Math.round(p)}%</b></div>`;
+  }
+
+  /* ---------- VUE 1 : ACCUEIL ---------- */
+  function vHome() {
+    const now = new Date(), t = E.todayDn(now), { cur, prev, next } = E.serviceStatus(now, S), info = E.dayInfo(t, S);
+    const wp = E.weekProgress(S, E.weekStart(t)), nc = E.nextCourse(now, S), alerts = E.computeAlerts(S, t);
+    const todays = S.activities.filter(a => a.date === E.fromDn(t) && a.status !== 'skipped').sort(byTime);
+    const learnDone = wp.fr.done + wp.en.done + wp.ai.done, learnGoal = wp.fr.goal + wp.en.goal + wp.ai.goal;
+    const todo = S.makeups.filter(m => m.status !== 'done');
+    const streak = E.computeStreak(S, t);
+    const freeSlot = E.nextFreeSlot(now, S);
+
+    // Progression radiale du hero
+    const R = 46, CIRC = 2 * Math.PI * R;
+    let ringPct = 0, ringSub = 'cycle', heroHtml = '';
+    if (cur) {
+      ringPct = Math.min(100, Math.max(0, (now - cur.start) / (cur.end - cur.start) * 100));
+      ringSub = 'écoulé';
+      heroHtml = `<div class="lab">En service maintenant</div><h2>${svcName(cur.type)}${cur.extra ? ' (renfort)' : ''}</h2><div class="cd" data-cd="${cur.end.getTime()}">${fmtCd(cur.end - now)}</div><div class="mut sm">Fin à ${clock(cur.end)}${next ? ` · ensuite ${svcName(next.type).toLowerCase()} ${E.dayShort(next.dn)}` : ''}</div>`;
+    } else if (next) {
+      const span = prev ? (next.start - prev.end) : 24 * 3600000;
+      ringPct = span > 0 ? Math.min(100, Math.max(0, (now - (prev ? prev.end : now)) / span * 100)) : 0;
+      ringSub = 'du repos';
+      heroHtml = `<div class="lab">Prochain service</div><h2>${svcName(next.type)}${next.extra ? ' (renfort)' : ''}</h2><div class="cd" data-cd="${next.start.getTime()}">${fmtCd(next.start - now)}</div><div class="mut sm">${E.dayLong(next.dn)} · ${clock(next.start)} → ${clock(next.end)}</div>`;
+    } else {
+      heroHtml = `<div class="lab">Prochain service</div><h2>Aucun service prévu</h2>`;
+    }
+
+    let h = `<div class="card hero ${kcls(info)}">
+      <div class="hero-left">
+        <div class="ring-wrap" data-ring-circ="${CIRC.toFixed(1)}" ${cur ? `data-ring-s="${cur.start.getTime()}" data-ring-e="${cur.end.getTime()}"` : (prev && next ? `data-ring-s="${prev.end.getTime()}" data-ring-e="${next.start.getTime()}"` : '')}>
+          <svg viewBox="0 0 108 108"><circle class="ring-bg" cx="54" cy="54" r="${R}"/><circle class="ring-fg" cx="54" cy="54" r="${R}" stroke-dasharray="${CIRC.toFixed(1)}" stroke-dashoffset="${(CIRC * (1 - ringPct / 100)).toFixed(1)}"/></svg>
+          <div class="ring-lbl"><b>${Math.round(ringPct)}%</b><span>${ringSub}</span></div>
+        </div>
+        <div style="min-width:0">${heroHtml}</div>
+      </div>
+      <div>
+        <div class="row"><span class="lab">Aujourd'hui</span><span class="sp"></span>${kindChip(info)}</div>
+        ${timeline(t)}
+        ${freeSlot ? `<div class="free-pill">${icon('sparkles')}<span>Prochain créneau libre : ${freeSlot.dn === t ? "aujourd'hui" : 'demain'} ${E.mtime(freeSlot.s)}–${E.mtime(freeSlot.e)}</span></div>` : ''}
+        <div class="tip-box">${icon('bulb')}<span>${esc(TIPS[info.kind] || TIPS.rest)}</span></div>
+      </div>
+    </div>`;
+
+    // Ruban 7 jours cliquable
+    h += `<div class="strip7" aria-label="7 prochains jours">`;
+    for (let i = 0; i < 7; i++) {
+      const d = t + i, inf = E.dayInfo(d, S), cs = E.coursesOn(d, S), cc = cs.length ? E.classifyCourse(d, cs[0], S).cls : '';
+      const na = S.activities.filter(a => a.date === inf.date && a.status !== 'skipped').length;
+      h += `<button class="s7 ${kcls(inf)} ${i === 0 ? 'today' : ''}" data-a="day" data-d="${inf.date}">
+        <span class="dname">${i === 0 ? 'Auj.' : E.DAYS_S[E.dow(d)].slice(0, 3)}</span>
+        <span class="dnum">${E.parts(d).d}</span>
+        <span class="dkind">${esc(inf.short)}</span>
+        <span class="ddots">${cs.length ? `<i class="cdot ${cc}" title="Cours ${CLS[cc]}"></i>` : ''}${na ? `<span>${na} act.</span>` : ''}</span>
+      </button>`;
+    }
+    h += `</div>`;
+
+    // Rangée KPI rapide
+    const weekDone = S.activities.filter(a => { const d = E.toDn(a.date); return d >= E.weekStart(t) && d <= E.weekStart(t) + 6 && a.status === 'done'; }).length;
+    const goalPct = learnGoal ? Math.min(100, Math.round(learnDone / learnGoal * 100)) : 0;
+    const avgMod = S.modules.length ? Math.round(S.modules.reduce((s, m) => s + m.pct, 0) / S.modules.length) : 0;
+    h += `<div class="grid g4">
+      <div class="kpi"><span>Apprentissage (sem.)</span><b>${E.fmtH(learnDone)}</b><small>${goalPct}% de ${E.fmtH(learnGoal)}</small></div>
+      <div class="kpi"><span>Série active</span><b style="display:flex;align-items:center;gap:6px">${streak} j ${streak ? `<span style="color:var(--c-sport)">${icon('flame')}</span>` : ''}</b><small>${weekDone} activité(s) terminée(s)</small></div>
+      <div class="kpi"><span>Formation Full Stack</span><b>${avgMod}%</b><small>${todo.length ? `${todo.length} rattrapage(s)` : 'À jour'}</small></div>
+      <div class="kpi"><span>Sport cette semaine</span><b>${wp.sport.done}/${wp.sport.goal}</b><small>${wp.sport.planned} séance(s) prévue(s)</small></div>
+    </div>`;
+
+    // Objectifs + Prochain cours + Aujourd'hui
+    h += `<div class="grid g2">
+      <div class="card">
+        <div class="card-h"><h3>Objectifs de la semaine</h3><button class="btn sm ghost" data-a="go" data-v="perso">Détails</button></div>
+        <div class="stack" style="gap:15px">
+          ${['fr', 'en', 'ai'].map(k => `<div class="goal c-${k}"><div class="gh"><span>${T[k]}</span><span class="num">${E.fmtH(wp[k].done)} / ${E.fmtH(wp[k].goal)} <span class="mut">(${E.fmtH(wp[k].planned)} prév.)</span></span></div>${bar(wp[k].done, wp[k].planned, wp[k].goal)}</div>`).join('')}
+          <div class="goal c-sport"><div class="gh"><span>Sport</span><span class="num">${wp.sport.done} / ${wp.sport.goal} séances <span class="mut">(${wp.sport.planned} prév.)</span></span></div>${bar(wp.sport.done, wp.sport.planned, wp.sport.goal)}</div>
+          <div class="goal c-full"><div class="gh"><span>Formation Full Stack</span><span class="num">${E.fmtH(wp.fullstack.done)} / ${E.fmtH(wp.fullstack.goal)}</span></div>${bar(wp.fullstack.done, 0, wp.fullstack.goal)}</div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <div class="card-h"><h3>Prochain cours</h3><button class="btn sm" data-a="go" data-v="acad">Formation</button></div>
+          ${nc ? `<div class="stack" style="gap:8px"><b>${E.dayLong(nc.dn)} · ${nc.start}–${nc.end}</b><div class="row" style="gap:6px"><span class="chip b-${nc.cls}">${CLS[nc.cls]}</span><span class="chip b-${nc.status}">${ST[nc.status]}</span></div>${nc.reason ? `<p class="hint">${esc(nc.cls === 'conflict' ? 'Pendant le ' + nc.reason + '.' : nc.reason + '.')}</p>` : ''}</div>` : '<p class="mut">Aucun cours dans les 3 prochaines semaines.</p>'}
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Programme du jour</h3><div class="row" style="gap:6px"><button class="btn sm" data-a="openFocus">${icon('timer')}Focus</button><button class="btn sm pri" data-a="actNew" data-d="${E.fromDn(t)}">${icon('plus')}Ajouter</button></div></div>
+          <div class="stack" style="gap:8px">${todays.length ? todays.map(a => actRow(a)).join('') : `<p class="mut sm">Aucune activité prévue${['day', 'prenight', 'recovery'].includes(info.kind) ? ' : journée à préserver.' : '.'}</p>`}</div>
+        </div>
+      </div>
+    </div>`;
+
+    // Alertes cliquables + Rattrapages
+    const top = alerts.slice(0, 6);
+    h += `<div class="grid g2">
+      <div class="card">
+        <div class="card-h"><h3>Alertes & vérifications</h3><span class="hint">${alerts.length ? alerts.length + ' en cours' : 'Rien à signaler'}</span></div>
+        <div class="stack" style="gap:8px">${top.length ? top.map(a => `<button class="alert ${a.level}" data-a="alertGo" data-k="${a.kind}" data-d="${a.date || ''}" data-id="${a.actId || ''}">${icon('alert')}<span>${esc(a.text)}</span><span class="arr">›</span></button>`).join('') : '<p class="mut sm">Aucun conflit à signaler dans les 3 prochaines semaines.</p>'}</div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Cours à rattraper</h3><span class="chip ${todo.length ? 'b-todo' : 'b-ok'}">${todo.length}</span></div>
+        ${todo.length ? `<div class="stack" style="gap:8px">${todo.slice(0, 4).map(m => `<div class="row"><span class="sm" style="font-weight:600">Cours du ${E.dayShort(E.toDn(m.sessionDate))}</span><span class="sp"></span><span class="chip b-todo">${m.status === 'planned' ? 'Planifié' : 'À planifier'}</span></div>`).join('')}<button class="btn sm pri" data-a="acadGo" style="align-self:flex-start;margin-top:4px">Gérer les rattrapages</button></div>` : '<p class="mut sm">Tout est à jour, aucun cours manqué.</p>'}
+      </div>
+    </div>`;
+    return h;
+  }
+
+  /* ---------- VUE 2 : PLANNING PROFESSIONNEL ---------- */
+  function vPro() {
+    let h = tabs('proSub', [['month', 'Mois'], ['year', 'Année'], ['stats', 'Statistiques'], ['leaves', 'Congés & renforts'], ['journal', 'Journal']], U.proSub);
+    if (U.proSub === 'month') h += proMonth();
+    else if (U.proSub === 'year') h += proYear();
+    else if (U.proSub === 'stats') h += proStats();
+    else if (U.proSub === 'leaves') h += proLeaves();
+    else h += proJournal();
+    return h;
+  }
+  function proMonth() {
+    const g = E.monthGrid(U.mY, U.mM), t = E.todayDn();
+    const ws = E.workStats(S, g.first, g.last);
+    const totDays = g.last - g.first + 1;
+    let h = `<div class="card"><div class="mhead"><button class="ib" data-a="mprev" aria-label="Mois précédent">${icon('left')}</button><h2>${E.MONTHS[U.mM]} ${U.mY}</h2><button class="btn sm" data-a="mtoday">Aujourd'hui</button><button class="ib" data-a="mnext" aria-label="Mois suivant">${icon('right')}</button></div>
+      <div class="mgrid">${['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'].map(d => `<div class="mdow">${d}</div>`).join('')}`;
+    g.days.forEach(d => {
+      const info = E.dayInfo(d, S), p = E.parts(d), cs = E.coursesOn(d, S), cc = cs.length ? E.classifyCourse(d, cs[0], S).cls : '';
+      const na = S.activities.filter(a => a.date === info.date && a.status !== 'skipped').length;
+      const hasNote = Object.keys(S.journal).some(k => k.startsWith(info.date + '|') && (S.journal[k].note || S.journal[k].energy));
+      h += `<button class="cell ${kcls(info)} ${d < g.first || d > g.last ? 'out' : ''} ${d === t ? 'today' : ''}" data-a="day" data-d="${info.date}" aria-label="${E.dayLong(d)} : ${esc(info.label)}">
+        <span class="row" style="gap:4px;width:100%"><span class="n">${p.d}</span>${hasNote ? '<i class="ndot" title="Note enregistrée"></i>' : ''}</span>
+        <span class="s">${esc(info.short)}</span>
+        <span class="ft">${cs.length ? `<i class="cdot ${cc}" title="Cours ${CLS[cc]}"></i>` : ''}${na ? `<em>${na}</em>` : ''}</span>
+      </button>`;
+    });
+    h += `</div></div>
+    <div class="card">
+      <div class="row" style="gap:24px">
+        <div class="stat"><b>${ws.day}</b><span>jours (12 h)</span></div>
+        <div class="stat"><b>${ws.night}</b><span>nuits (12 h)</span></div>
+        <div class="stat"><b>${ws.hours} h</b><span>heures totales</span></div>
+        <div class="stat"><b>${ws.rest}</b><span>jours libres</span></div>
+        <div class="stat"><b>${ws.weekends}</b><span>week-ends travaillés</span></div>
+      </div>
+      <div class="ratio-bar" title="Répartition du mois">
+        <i style="width:${ws.day / totDays * 100}%;background:var(--day)"></i>
+        <i style="width:${ws.night / totDays * 100}%;background:var(--night)"></i>
+        <i style="width:${ws.rest / totDays * 100}%;background:var(--rest)"></i>
+        ${ws.conge + ws.absence ? `<i style="width:${(ws.conge + ws.absence) / totDays * 100}%;background:var(--conge)"></i>` : ''}
+      </div>
+      <div style="margin-top:14px">${legend()}</div>
+    </div>`;
+    return h;
+  }
+  function proYear() {
+    const t = E.todayDn();
+    let h = `<div class="card"><div class="mhead"><button class="ib" data-a="yprev" aria-label="Année précédente">${icon('left')}</button><h2>${U.yY}</h2><button class="ib" data-a="ynext" aria-label="Année suivante">${icon('right')}</button></div><div class="ymonths">`;
+    for (let m = 0; m < 12; m++) {
+      const g = E.monthGrid(U.yY, m);
+      h += `<div class="ym"><button data-a="openMonth" data-m="${m}">${E.MONTHS[m]}</button><div class="ymg">`;
+      g.days.forEach(d => {
+        if (d < g.first || d > g.last) { h += '<i class="mini blank"></i>'; return; }
+        const info = E.dayInfo(d, S);
+        h += `<button class="mini ${kcls(info)} ${d === t ? 'today' : ''}" data-a="day" data-d="${info.date}" title="${esc(E.dayShort(d) + ' · ' + info.label)}" aria-label="${esc(E.dayLong(d) + ' · ' + info.label)}"></button>`;
+      });
+      h += '</div></div>';
+    }
+    return h + `</div><div style="margin-top:16px">${legend()}</div></div>`;
+  }
+  function proStats() {
+    const g = E.monthGrid(U.mY, U.mM), ws = E.workStats(S, g.first, g.last);
+    const extra = Object.keys(S.journal).filter(k => k.slice(0, 7) === `${U.mY}-${pad(U.mM + 1)}`).reduce((s, k) => s + (Number(S.journal[k].extra) || 0), 0);
+    const rows = [];
+    for (let m = 0; m < 12; m++) { const q = E.monthGrid(U.mY, m); rows.push({ m, ...E.workStats(S, q.first, q.last) }); }
+    const tot = rows.reduce((a, r) => ({
+      day: a.day + r.day, night: a.night + r.night, hours: a.hours + r.hours,
+      dayHours: a.dayHours + r.dayHours, nightHours: a.nightHours + r.nightHours,
+      conge: a.conge + r.conge, absence: a.absence + r.absence, extra: a.extra + r.extra, weekends: a.weekends + r.weekends
+    }), { day: 0, night: 0, hours: 0, dayHours: 0, nightHours: 0, conge: 0, absence: 0, extra: 0, weekends: 0 });
+    const rawMaxH = Math.max(12, ...rows.map(r => r.hours));
+    const maxH = Math.ceil(rawMaxH * 1.18 / 12) * 12;
+    const nightPct = tot.hours ? Math.round(tot.nightHours / tot.hours * 100) : 0;
+
+    // SVG Stacked bar chart
+    const W = 720, H = 200, padL = 38, padB = 26, cw = (W - padL - 12) / 12, bw = Math.min(34, cw * 0.62);
+    let bars = '';
+    for (let i = 0; i <= 4; i++) {
+      const y = 12 + (H - padB - 12) * (1 - i / 4), val = Math.round(maxH * i / 4);
+      bars += `<line x1="${padL}" y1="${y}" x2="${W - 8}" y2="${y}" stroke="var(--line2)" stroke-width="1"/><text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--muted)" font-size="10.5">${val}</text>`;
+    }
+    rows.forEach((r, i) => {
+      const x = padL + i * cw + (cw - bw) / 2;
+      const hd = (r.dayHours / maxH) * (H - padB - 12);
+      const hn = (r.nightHours / maxH) * (H - padB - 12);
+      const yN = H - padB - hn;
+      const yD = yN - hd;
+      bars += `<g><title>${E.MONTHS[r.m]} ${U.mY} : ${r.hours} h (${r.day} J / ${r.night} N)</title>
+        <rect x="${x}" y="${yN}" width="${bw}" height="${Math.max(0, hn)}" rx="4" fill="var(--night)"/>
+        <rect x="${x}" y="${yD}" width="${bw}" height="${Math.max(0, hd)}" rx="4" fill="var(--day)"/>
+        <text x="${x + bw / 2}" y="${H - 7}" text-anchor="middle" fill="var(--muted)" font-size="10.5">${E.MONTHS_S[r.m]}</text>
+        <text x="${x + bw / 2}" y="${Math.max(10, yD - 5)}" text-anchor="middle" fill="var(--fg)" font-size="10" font-weight="600">${r.hours}</text>
+      </g>`;
+    });
+
+    return `<div class="card"><div class="mhead"><button class="ib" data-a="mprev" aria-label="Mois précédent">${icon('left')}</button><h2>${E.MONTHS[U.mM]} ${U.mY}</h2><button class="ib" data-a="mnext" aria-label="Mois suivant">${icon('right')}</button></div>
+      <div class="grid g4">
+        <div class="kpi"><span>Services (mois)</span><b>${ws.day + ws.night}</b><small>${ws.day} J · ${ws.night} N</small></div>
+        <div class="kpi"><span>Heures (mois)</span><b>${ws.hours} h</b><small>${E.fmtH(extra)} sup. saisies</small></div>
+        <div class="kpi"><span>Total annuel ${U.mY}</span><b>${tot.hours} h</b><small>moy. ${Math.round(tot.hours / 12)} h / mois</small></div>
+        <div class="kpi"><span>Part de nuit</span><b>${nightPct}%</b><small>${tot.weekends} week-ends travaillés</small></div>
+      </div></div>
+      <div class="card"><div class="card-h"><h3>Heures de service par mois (${U.mY})</h3><span class="hint">${tot.day} jours · ${tot.night} nuits</span></div>
+        <svg class="svg-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Graphique des heures par mois">${bars}</svg>
+        <div class="chart-legend"><span><i style="background:var(--day)"></i>Heures de jour</span><span><i style="background:var(--night)"></i>Heures de nuit</span></div>
+      </div>
+      <div class="card scroll-x"><table class="tbl"><thead><tr><th>Mois</th><th>Jours</th><th>Nuits</th><th>Heures</th><th>Week-ends</th><th>Congés</th><th>Absences</th><th>Renforts</th></tr></thead>
+      <tbody>${rows.map(r => `<tr><td>${E.MONTHS[r.m]}</td><td>${r.day}</td><td>${r.night}</td><td class="num"><b>${r.hours}</b></td><td>${r.weekends}</td><td>${r.conge}</td><td>${r.absence}</td><td>${r.extra}</td></tr>`).join('')}</tbody>
+      <tfoot><tr><td>Total ${U.mY}</td><td>${tot.day}</td><td>${tot.night}</td><td class="num">${tot.hours} h</td><td>${tot.weekends}</td><td>${tot.conge}</td><td>${tot.absence}</td><td>${tot.extra}</td></tr></tfoot></table></div>`;
+  }
+  function proLeaves() {
+    const list = [...S.leaves].sort((a, b) => b.date.localeCompare(a.date));
+    const L = { conge: 'Congé', absence: 'Absence', renfort: 'Renfort' };
+    return `<div class="card"><div class="card-h"><h3>Ajouter un congé, une absence ou un renfort</h3></div>
+      <div class="fgrid">
+        <div class="field"><label for="lv-kind">Type</label><select id="lv-kind"><option value="conge">Congé</option><option value="absence">Absence</option><option value="renfort">Renfort (service supplémentaire)</option></select></div>
+        <div class="field"><label for="lv-from">Du</label><input id="lv-from" type="date" value="${E.fromDn(E.todayDn())}"></div>
+        <div class="field"><label for="lv-to">Au (facultatif)</label><input id="lv-to" type="date"></div>
+        <div class="field"><label for="lv-shift">Renfort : service</label><select id="lv-shift"><option value="day">Jour (${S.settings.dayStart})</option><option value="night">Nuit (${S.settings.nightStart})</option></select></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn pri" data-a="leaveAdd">${icon('plus')}Ajouter</button>
+        <button class="btn sm" data-a="leavePreset" data-n="4">Cycle 4 jours</button>
+        <button class="btn sm" data-a="leavePreset" data-n="7">7 jours</button>
+        <span class="hint">Les activités auto sont automatiquement replanifiées.</span>
+      </div></div>
+      <div class="card"><div class="card-h"><h3>Historique</h3><span class="hint">${list.length} entrée(s)</span></div>
+        <div class="stack" style="gap:8px">${list.length ? list.map(l => `<div class="act"><div class="act-b"><b>${E.dayLong(E.toDn(l.date))} ${E.parts(E.toDn(l.date)).y}</b><span class="mut sm">${L[l.kind]}${l.kind === 'renfort' ? ' · ' + (l.shift === 'night' ? 'nuit' : 'jour') : ''}</span></div><span class="chip ${l.kind === 'renfort' ? 'k-day' : 'k-conge'}">${L[l.kind]}</span><button class="ib sm" data-a="leaveDel" data-id="${l.id}" aria-label="Supprimer">${icon('trash')}</button></div>`).join('') : '<div class="empty">Aucun congé, absence ni renfort enregistré.</div>'}</div>
+      </div>`;
+  }
+  function proJournal() {
+    const now = new Date(), t = E.todayDn(now), list = E.services(t - 30, t, S).filter(s => s.start <= now).reverse();
+    return `<div class="card"><div class="card-h"><h3>Journal des services</h3><span class="hint">Sauvegarde automatique · 30 derniers jours</span></div><div class="stack">${list.length ? list.map(s => {
+      const key = `${E.fromDn(s.dn)}|${s.type}`, sid = E.safeId(key), j = S.journal[key] || {};
+      return `<div class="act" style="align-items:flex-start;flex-wrap:wrap;gap:12px">
+        <div class="act-b" style="min-width:170px"><b>${E.dayLong(s.dn)}</b><span class="mut sm">${svcName(s.type)}${s.extra ? ' (renfort)' : ''} · ${clock(s.start)} → ${clock(s.end)}</span></div>
+        <div class="field" style="flex:2;min-width:200px"><label for="jn-${sid}">Note</label><input id="jn-${sid}" data-c="jnote" data-key="${key}" value="${esc(j.note || '')}" placeholder="Poste, événements, remarques…"></div>
+        <div class="field" style="width:110px"><label for="je-${sid}">Heures sup. (min)</label><input id="je-${sid}" type="number" min="0" max="720" step="15" data-c="jextra" data-key="${key}" value="${esc(j.extra || '')}"></div>
+        <div class="field"><label>Énergie (1–5)</label><div class="energy">${[1, 2, 3, 4, 5].map(v => `<button class="${Number(j.energy) === v ? 'on' : ''}" data-a="jEnergy" data-key="${key}" data-v="${v}" title="Niveau d'énergie ${v}/5">${v}</button>`).join('')}</div></div>
+      </div>`;
+    }).join('') : '<div class="empty">Aucun service passé dans les 30 derniers jours.</div>'}</div></div>`;
+  }
+
+  /* ---------- VUE 3 : FORMATION FULL STACK ---------- */
+  function vAcad() {
+    let h = tabs('acadSub', [['courses', 'Cours'], ['makeups', 'Rattrapages'], ['progress', 'Progression']], U.acadSub);
+    if (U.acadSub === 'courses') h += acadCourses();
+    else if (U.acadSub === 'makeups') h += acadMakeups();
+    else h += acadProgress();
+    return h;
+  }
+  function acadCourses() {
+    const t = E.todayDn(), f = U.sf;
+    let from = t, to = t + 56;
+    if (f.when === 'past') { from = t - 84; to = t - 1; } else if (f.when === 'all') { from = t - 84; to = t + 56; }
+    let list = E.sessionsInRange(from, to, S).filter(x => (f.cls === 'all' || x.cls === f.cls) && (f.status === 'all' || x.status === f.status));
+    if (f.when !== 'future') list.reverse();
+    const n = { conflict: 0, afterNight: 0, ok: 0 }; E.sessionsInRange(t, t + 56, S).forEach(x => n[x.cls]++);
+    return `<div class="card"><div class="row">
+      <div class="field"><label for="sf-when">Période</label><select id="sf-when" data-c="sf" data-f="when"><option value="future" ${f.when === 'future' ? 'selected' : ''}>8 prochaines semaines</option><option value="past" ${f.when === 'past' ? 'selected' : ''}>12 dernières semaines</option><option value="all" ${f.when === 'all' ? 'selected' : ''}>Tout</option></select></div>
+      <div class="field"><label for="sf-cls">Classement</label><select id="sf-cls" data-c="sf" data-f="cls"><option value="all">Tous</option>${Object.entries(CLS).map(([k, v]) => `<option value="${k}" ${f.cls === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+      <div class="field"><label for="sf-st">Statut</label><select id="sf-st" data-c="sf" data-f="status"><option value="all">Tous</option>${Object.entries(ST).map(([k, v]) => `<option value="${k}" ${f.status === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+      <span class="sp"></span>
+      <div class="row" style="gap:6px"><span class="chip b-ok">${n.ok} ok</span><span class="chip b-conflict">${n.conflict} conflit(s)</span><span class="chip b-afterNight">${n.afterNight} après nuit</span></div>
+    </div></div>
+    <p class="hint">Les cours fixes ne sont jamais déplacés. Cliquez « Absent » pour générer automatiquement une tâche de rattrapage.</p>
+    <div class="stack">${list.length ? list.map(x => sessionCard(x)).join('') : '<div class="empty">Aucun cours ne correspond à ces filtres.</div>'}</div>`;
+  }
+  function acadMakeups() {
+    const t = E.todayDn(), list = [...S.makeups].sort((a, b) => a.sessionDate.localeCompare(b.sessionDate));
+    const unrec = E.sessionsInRange(Math.max(t - 56, S.settings.since ? E.toDn(S.settings.since) : -1e9), t - 1, S).filter(x => x.status === 'planned' && x.cls !== 'ok');
+    const act = m => S.activities.find(a => a.id === m.activityId);
+    const todoC = list.filter(m => m.status === 'todo').length, planC = list.filter(m => m.status === 'planned').length, doneC = list.filter(m => m.status === 'done').length;
+    let h = `<div class="grid g3">
+      <div class="kpi"><span>À planifier</span><b>${todoC}</b><small>en attente de créneau</small></div>
+      <div class="kpi"><span>Planifiés</span><b>${planC}</b><small>inscrits à l'agenda</small></div>
+      <div class="kpi"><span>Effectués</span><b>${doneC}</b><small>cours rattrapés</small></div>
+    </div>
+    <div class="card"><div class="card-h"><h3>Liste des rattrapages</h3></div><div class="stack">`;
+    h += list.length ? list.map(m => {
+      const a = act(m), sd = E.toDn(m.sessionDate);
+      return `<div class="sess"><div class="stack" style="gap:6px"><h3>Cours du ${E.dayLong(sd)}</h3><div class="row" style="gap:6px"><span class="chip b-${m.status === 'done' ? 'makeup' : 'todo'}">${m.status === 'done' ? 'Rattrapage effectué' : m.status === 'planned' ? 'Rattrapage planifié' : 'À planifier'}</span>${a ? `<span class="hint">${E.dayLong(E.toDn(a.date))}, ${a.start}–${a.end}</span>` : ''}</div></div>
+        <div class="row" style="gap:6px">${m.status === 'todo' ? `<button class="btn sm pri" data-a="mkPropose" data-id="${m.id}">${icon('wand')}Proposer</button><button class="btn sm" data-a="mkManual" data-id="${m.id}">Choisir</button>` : ''}${m.status === 'planned' && a ? `<button class="btn sm" data-a="actEdit" data-id="${a.id}">Modifier</button><button class="btn sm pri" data-a="actToggle" data-id="${a.id}">Fait</button>` : ''}${m.status !== 'done' ? `<button class="btn sm" data-a="mkDone" data-id="${m.id}">Rattrapé</button>` : ''}</div></div>`;
+    }).join('') : '<div class="empty">Aucun cours manqué. Marquez un cours « Absent » pour créer un rattrapage ici.</div>';
+    h += '</div></div>';
+    if (unrec.length) h += `<div class="card"><div class="card-h"><h3>Cours passés à vérifier</h3><span class="hint">En conflit ou après une nuit</span></div><div class="stack">${unrec.map(x => sessionCard(x)).join('')}</div></div>`;
+    return h;
+  }
+  function acadProgress() {
+    const t = E.todayDn(), all = E.sessionsInRange(t - 365, t, S).filter(x => E.tsOf(x.dn, x.e) <= new Date());
+    const c = k => all.filter(x => x.status === k).length;
+    const pres = c('present'), mk = c('makeup'), abs = c('absent'), rated = pres + mk + abs;
+    const rate = rated ? Math.round((pres + mk) / rated * 100) : 0;
+    const avg = S.modules.length ? Math.round(S.modules.reduce((s, m) => s + m.pct, 0) / S.modules.length) : 0;
+    const wp = E.weekProgress(S, E.weekStart(t)).fullstack;
+
+    // SVG Donut chart
+    const R = 50, C = 2 * Math.PI * R;
+    const sPres = rated ? (pres / rated) * C : 0;
+    const sMk = rated ? (mk / rated) * C : 0;
+    const sAbs = rated ? (abs / rated) * C : 0;
+    const modBadge = p => p === 100 ? '<span class="chip b-ok">Maîtrisé</span>' : (p > 0 ? '<span class="chip b-info" style="background:var(--info-soft);color:var(--info)">En cours</span>' : '<span class="chip b-planned">À démarrer</span>');
+
+    return `<div class="card">
+      <div class="card-h"><h3>Assiduité (12 derniers mois)</h3><span class="hint">${rated} séance(s) évaluée(s)</span></div>
+      <div class="donut-wrap">
+        <div class="donut-box">
+          <svg viewBox="0 0 132 132">
+            <circle cx="66" cy="66" r="${R}" fill="none" stroke="var(--line)" stroke-width="14"/>
+            ${rated ? `<circle cx="66" cy="66" r="${R}" fill="none" stroke="var(--rest)" stroke-width="14" stroke-dasharray="${sPres.toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="0"/>
+            <circle cx="66" cy="66" r="${R}" fill="none" stroke="var(--info)" stroke-width="14" stroke-dasharray="${sMk.toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-sPres).toFixed(1)}"/>
+            <circle cx="66" cy="66" r="${R}" fill="none" stroke="var(--danger)" stroke-width="14" stroke-dasharray="${sAbs.toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-(sPres + sMk)).toFixed(1)}"/>` : ''}
+          </svg>
+          <div class="donut-lbl"><b>${rate}%</b><span>présence</span></div>
+        </div>
+        <div class="row" style="gap:24px;flex:1">
+          <div class="stat"><b>${pres}</b><span>présent</span></div>
+          <div class="stat"><b>${mk}</b><span>rattrapés</span></div>
+          <div class="stat"><b>${abs}</b><span>absent</span></div>
+          <div class="stat"><b>${E.fmtH((pres + mk) * 120)}</b><span>suivies</span></div>
+        </div>
+      </div>
+      <div class="goal c-full" style="margin-top:16px"><div class="gh"><span>Cette semaine</span><span class="num">${E.fmtH(wp.done)} / ${E.fmtH(wp.goal)}</span></div>${bar(wp.done, 0, wp.goal)}</div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Modules Full Stack</h3><span class="chip b-ok">${avg}% global</span></div>
+      <div class="goal c-full">${bar(avg, 0, 100)}</div>
+      <div class="stack" style="margin-top:16px;gap:14px">
+        ${S.modules.map(m => `<div class="goal c-full">
+          <div class="row" style="gap:8px">
+            <input style="flex:1;min-width:140px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface3);font-weight:600" aria-label="Nom du module" data-c="modName" data-id="${m.id}" value="${esc(m.name)}">
+            ${modBadge(m.pct)}
+            <b class="num" style="width:42px;text-align:right">${m.pct}%</b>
+            <button class="ib sm" data-a="modDel" data-id="${m.id}" aria-label="Supprimer">${icon('trash')}</button>
+          </div>
+          <input type="range" min="0" max="100" step="5" value="${m.pct}" aria-label="Avancement de ${esc(m.name)}" data-c="modPct" data-id="${m.id}">
+        </div>`).join('')}
+        <div class="row" style="margin-top:4px"><input id="mod-new" placeholder="Nouveau module (ex. Docker, TypeScript…)" style="flex:1;min-width:0;padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:var(--surface)"><button class="btn pri" data-a="modAdd">${icon('plus')}Ajouter</button></div>
+      </div>
+    </div>`;
+  }
+
+  /* ---------- VUE 4 : DÉVELOPPEMENT PERSONNEL ---------- */
+  function vPerso() {
+    const t = E.todayDn(), wk = E.weekStart(t), wp = E.weekProgress(S, wk), mp = E.monthProgress(S, new Date().getFullYear(), new Date().getMonth());
+    const acts = S.activities.filter(a => { const d = E.toDn(a.date); return d >= wk && d <= wk + 6 && a.status !== 'skipped'; }).sort(byTime);
+    const allDoneMin = S.activities.filter(a => a.status === 'done' && ['fr', 'en', 'ai'].includes(a.type)).reduce((s, a) => s + E.dur(a), 0);
+    const totalSport = S.activities.filter(a => a.status === 'done' && a.type === 'sport').length;
+    const streak = E.computeStreak(S, t);
+
+    const card = k => {
+      const w = wp[k], m = mp[k], isS = k === 'sport', fmt = v => isS ? v + '' : E.fmtH(v);
+      const list = acts.filter(a => a.type === k);
+      const pct = w.goal ? Math.min(100, (w.done / w.goal) * 100) : 0;
+      const color = `var(--c-${k})`;
+      return `<div class="card c-${k}">
+        <div class="row" style="margin-bottom:12px">
+          ${miniRing(pct, color)}
+          <div style="flex:1;min-width:0"><h3 style="font-size:16px">${isS ? 'Sport' : T[k]}</h3><span class="mut sm num">${fmt(w.done)} / ${fmt(w.goal)}${isS ? ' séances' : ''} cette sem.</span></div>
+          <button class="ib sm" data-a="openFocusType" data-t="${k}" title="Lancer un focus ${isS ? 'Sport' : T[k]}">${icon('timer')}</button>
+          <button class="ib sm" data-a="actNew" data-d="${E.fromDn(t)}" data-t="${k}" title="Ajouter">${icon('plus')}</button>
+        </div>
+        <div class="stack" style="gap:10px">
+          <div class="goal"><div class="gh"><span class="sm mut">Mois</span><span class="num">${fmt(m.done)} / ${fmt(m.goal)}${isS ? ' séances' : ''}</span></div>${bar(m.done, 0, m.goal)}</div>
+          <div class="stack" style="gap:6px">${list.length ? list.map(a => actRow(a, true)).join('') : '<p class="mut sm">Rien de planifié cette semaine.</p>'}</div>
+        </div>
+      </div>`;
+    };
+
+    // 6-Week SVG Stacked Bar Chart (FR + EN + IA)
+    const weeks = [];
+    for (let i = 5; i >= 0; i--) {
+      const w = wk - 7 * i, p = E.weekProgress(S, w);
+      weeks.push({ label: `${E.parts(w).d}/${pad(E.parts(w).m + 1)}`, fr: p.fr.done, en: p.en.done, ai: p.ai.done, tot: p.fr.done + p.en.done + p.ai.done, goal: p.fr.goal + p.en.goal + p.ai.goal, sport: p.sport.done });
+    }
+    const maxW = Math.max(60, ...weeks.map(x => Math.max(x.tot, x.goal))) * 1.1;
+    const W = 680, H = 190, pL = 38, pB = 26, cw = (W - pL - 12) / 6, bw = Math.min(48, cw * 0.56);
+    const goalY = 12 + (H - pB - 12) * (1 - (weeks[0].goal / maxW));
+    let svg = `<line x1="${pL}" y1="${goalY}" x2="${W - 8}" y2="${goalY}" stroke="var(--accent)" stroke-dasharray="5 5" stroke-width="1.5"/>
+      <text x="${W - 10}" y="${goalY - 5}" text-anchor="end" fill="var(--accent)" font-size="10.5" font-weight="600">Objectif ${E.fmtH(weeks[0].goal)}</text>`;
+    weeks.forEach((w, i) => {
+      const x = pL + i * cw + (cw - bw) / 2, hSc = v => (v / maxW) * (H - pB - 12);
+      const hFr = hSc(w.fr), hEn = hSc(w.en), hAi = hSc(w.ai);
+      const y1 = H - padBVal(pB) - hAi, y2 = y1 - hEn, y3 = y2 - hFr;
+      svg += `<g><title>Semaine du ${w.label} : ${E.fmtH(w.tot)} (IA ${E.fmtH(w.ai)}, EN ${E.fmtH(w.en)}, FR ${E.fmtH(w.fr)}) · ${w.sport} sport</title>
+        <rect x="${x}" y="${y1}" width="${bw}" height="${Math.max(0, hAi)}" rx="3" fill="var(--c-ai)"/>
+        <rect x="${x}" y="${y2}" width="${bw}" height="${Math.max(0, hEn)}" rx="3" fill="var(--c-en)"/>
+        <rect x="${x}" y="${y3}" width="${bw}" height="${Math.max(0, hFr)}" rx="3" fill="var(--c-fr)"/>
+        <text x="${x + bw / 2}" y="${H - 7}" text-anchor="middle" fill="var(--muted)" font-size="11">${w.label}</text>
+        <text x="${x + bw / 2}" y="${Math.max(11, y3 - 5)}" text-anchor="middle" fill="var(--fg)" font-size="10.5" font-weight="600">${w.tot ? E.fmtH(w.tot) : ''}</text>
+      </g>`;
+    });
+    function padBVal(v) { return v; }
+
+    return `<div class="row">
+      <p class="mut" style="flex:1;min-width:220px">Objectifs : ${S.settings.goals.fr} h FR · ${S.settings.goals.en} h EN · ${S.settings.goals.ai} h IA · ${S.settings.goals.sport} sport / sem.</p>
+      <button class="btn" data-a="openFocus">${icon('timer')}Minuteur de focus</button>
+      <button class="btn pri" data-a="planWeek" data-w="${wk}">${icon('wand')}Planifier la semaine</button>
+    </div>
+    <div class="grid g3">
+      <div class="kpi"><span>Total cumulé (étude)</span><b>${E.fmtH(allDoneMin)}</b><small>FR + EN + IA terminés</small></div>
+      <div class="kpi"><span>Séances de sport</span><b>${totalSport}</b><small>validées au total</small></div>
+      <div class="kpi"><span>Série actuelle</span><b>${streak} j</b><small>de régularité</small></div>
+    </div>
+    <div class="grid g2">${['fr', 'en', 'ai', 'sport'].map(card).join('')}</div>
+    <div class="card">
+      <div class="card-h"><h3>Apprentissage sur 6 semaines</h3><span class="hint">Minutes validées par matière</span></div>
+      <svg class="svg-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Apprentissage des 6 dernières semaines">${svg}</svg>
+      <div class="chart-legend"><span><i style="background:var(--c-fr)"></i>Français</span><span><i style="background:var(--c-en)"></i>Anglais</span><span><i style="background:var(--c-ai)"></i>IA</span></div>
+    </div>`;
+  }
+
+  /* ---------- VUE 5 : AGENDA ---------- */
+  function vAgenda() {
+    let h = tabs('agSub', [['week', 'Semaine'], ['list', 'Liste & recherche']], U.agSub);
+    if (U.agSub === 'week') {
+      const w = U.weekDn, p1 = E.parts(w), p2 = E.parts(w + 6), t = E.todayDn();
+      h += `<div class="card">
+        <div class="row">
+          <button class="ib" data-a="wprev" aria-label="Semaine précédente">${icon('left')}</button>
+          <h3 style="flex:1;text-align:center;min-width:160px;font-size:16px">Du ${p1.d} ${p1.m === p2.m ? '' : E.MONTHS[p1.m]} au ${p2.d} ${E.MONTHS[p2.m]} ${p2.y}</h3>
+          <button class="ib" data-a="wnext" aria-label="Semaine suivante">${icon('right')}</button>
+          <button class="btn sm" data-a="wtoday">Cette semaine</button>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn pri sm" data-a="planWeek" data-w="${w}">${icon('wand')}Planifier la semaine</button>
+          <button class="btn sm" data-a="planAhead" data-w="${w}">Planifier 4 semaines</button>
+          <button class="btn sm dng" data-a="clearAuto" data-w="${w}">Vider l'auto</button>
+          <span class="sp"></span>
+          <span class="hint">Glissez-déposez une activité vers un autre jour.</span>
+        </div>
+      </div><div class="weekgrid">`;
+      for (let d = w; d <= w + 6; d++) {
+        const info = E.dayInfo(d, S), cs = E.coursesOn(d, S), acts = S.activities.filter(a => a.date === info.date).sort(byTime);
+        h += `<div class="card daycard ${d === t ? 'today' : ''}" data-drop-date="${info.date}">
+          <div class="row">
+            <button class="btn sm ghost" style="padding:0;font-size:15px;font-family:var(--f-head);color:var(--fg)" data-a="day" data-d="${info.date}">${E.dayLong(d)}</button>
+            <span class="sp"></span>
+            <button class="ib sm" data-a="actNew" data-d="${info.date}" aria-label="Ajouter">${icon('plus')}</button>
+          </div>
+          ${kindChip(info)}
+          ${timeline(d)}
+          ${cs.map(c => { const cl = E.classifyCourse(d, c, S), st = (S.sessions[c.date] || {}).status || 'planned'; return `<div class="row" style="gap:6px"><span class="chip b-${cl.cls}">Cours ${c.start}–${c.end}</span><span class="chip b-${st}">${ST[st]}</span></div>`; }).join('')}
+          <div class="stack" style="gap:6px">${acts.length ? acts.map(a => actRow(a, false, true)).join('') : '<span class="xs mut">Déposez ou ajoutez une activité</span>'}</div>
+        </div>`;
+      }
+      return h + '</div>';
+    }
+    const f = U.flt, q = (f.q || '').trim().toLowerCase(), from = f.from ? E.toDn(f.from) : -1e9, to = f.to ? E.toDn(f.to) : 1e9;
+    const list = S.activities.filter(a => {
+      const d = E.toDn(a.date);
+      const matchQ = !q || a.title.toLowerCase().includes(q) || (a.notes || '').toLowerCase().includes(q) || T[a.type].toLowerCase().includes(q);
+      return matchQ && d >= from && d <= to && (f.type === 'all' || a.type === f.type) && (f.status === 'all' || a.status === f.status);
+    }).sort(byTime);
+    return h + `<div class="card">
+      <div class="fgrid">
+        <div class="field" style="grid-column:span 2;min-width:200px"><label for="f-q">Recherche</label><input id="f-q" data-c="fltq" value="${esc(f.q)}" placeholder="Titre, note ou matière…"></div>
+        <div class="field"><label for="f-from">Du</label><input id="f-from" type="date" data-c="flt" data-f="from" value="${f.from}"></div>
+        <div class="field"><label for="f-to">Au</label><input id="f-to" type="date" data-c="flt" data-f="to" value="${f.to}"></div>
+        <div class="field"><label for="f-type">Matière</label><select id="f-type" data-c="flt" data-f="type"><option value="all">Toutes</option>${Object.entries(T).map(([k, v]) => `<option value="${k}" ${f.type === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+        <div class="field"><label for="f-st">Statut</label><select id="f-st" data-c="flt" data-f="status"><option value="all">Tous</option>${Object.entries(AST).map(([k, v]) => `<option value="${k}" ${f.status === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <span class="hint">${list.length} activité(s)</span><span class="sp"></span>
+        <button class="btn sm" data-a="exportCsv">${icon('download')}CSV</button>
+        <button class="btn sm" data-a="fltReset">Réinitialiser</button>
+        <button class="btn sm pri" data-a="actNew" data-d="${E.fromDn(E.todayDn())}">${icon('plus')}Nouvelle</button>
+      </div>
+    </div>
+    <div class="stack" style="gap:8px">${list.length ? list.slice(0, 250).map(a => actRow(a, true)).join('') : '<div class="empty">Aucune activité ne correspond à votre recherche.</div>'}</div>`;
+  }
+
+  /* ---------- VUE 6 : RÉGLAGES ---------- */
+  const PHASE_OPT = [
+    'Je suis en service de jour ce jour-là',
+    'Je commence un service de nuit ce jour-là',
+    "1re journée de repos : ma nuit s'est terminée le matin",
+    '2e journée de repos'
+  ];
+  function preview(ref, phase, n = 8) {
+    const st = { ...S, settings: { ...S.settings, refDate: ref, refPhase: phase }, leaves: [] };
+    return `<div class="row" style="gap:6px">${Array.from({ length: n }, (_, i) => {
+      const d = E.toDn(ref) + i, info = E.dayInfo(d, st);
+      return `<div class="chip ${kcls(info)}" style="flex-direction:column;gap:0;padding:6px 10px;border-radius:10px;min-width:64px"><span style="font-size:10.5px;opacity:.8">${E.DAYS_S[E.dow(d)]} ${E.parts(d).d}</span><span>${esc(info.short)}</span></div>`;
+    }).join('')}</div>`;
+  }
+  function refForm(ref, phase) {
+    return `<div class="fgrid">
+      <div class="field"><label for="st-ref">Date de référence</label><input id="st-ref" type="date" class="livep" value="${ref}"></div>
+      <div class="field" style="grid-column:span 2;min-width:220px"><label for="st-phase">Situation à cette date</label><select id="st-phase" class="livep">${PHASE_OPT.map((o, i) => `<option value="${i}" ${Number(phase) === i ? 'selected' : ''}>${o}</option>`).join('')}</select></div>
+    </div>
+    <div style="margin-top:12px"><div class="hint" style="margin-bottom:6px">Aperçu des 8 prochains jours :</div><div id="st-prev">${preview(ref, Number(phase))}</div></div>`;
+  }
+  function vSettings() {
+    const s = S.settings;
+    return `<div class="card">
+      <div class="card-h"><h3>Cycle de travail & horaires</h3></div>
+      ${refForm(s.refDate, s.refPhase)}
+      <div class="fgrid" style="margin-top:14px">
+        <div class="field"><label for="s-dayStart">Début service jour</label><input id="s-dayStart" type="time" value="${s.dayStart}"></div>
+        <div class="field"><label for="s-nightStart">Début service nuit</label><input id="s-nightStart" type="time" value="${s.nightStart}"></div>
+        <div class="field"><label for="s-shiftHours">Durée du service (h)</label><input id="s-shiftHours" type="number" min="6" max="16" step="1" value="${s.shiftHours}"></div>
+      </div>
+      <p class="hint" style="margin-top:10px">Cycle de 4 jours indépendant du lundi : jour → nuit → récupération → 2e repos.</p>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Objectifs hebdomadaires</h3></div>
+      <div class="fgrid">
+        ${[['fr', 'Français (h)'], ['en', 'Anglais (h)'], ['ai', 'IA (h)'], ['sport', 'Sport (séances)']].map(([k, l]) => `<div class="field"><label for="g-${k}">${l}</label><input id="g-${k}" type="number" min="0" max="20" step="0.5" value="${s.goals[k]}"></div>`).join('')}
+        <div class="field"><label for="g-actMin">Durée session étude (min)</label><input id="g-actMin" type="number" min="30" max="120" step="15" value="${s.actMin}"></div>
+        <div class="field"><label for="g-sportMin">Durée séance sport (min)</label><input id="g-sportMin" type="number" min="30" max="180" step="15" value="${s.sportMin}"></div>
+      </div>
+      <div class="row" style="margin-top:14px"><button class="btn pri" data-a="saveSettings">Enregistrer et replanifier</button></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Cours Full Stack</h3><button class="btn sm" data-a="toggleCourseEdit">${U.unlockCourses ? 'Verrouiller' : 'Modifier'}</button></div>
+      ${U.unlockCourses ? `
+        <div class="stack" style="gap:8px">${s.courses.map((c, idx) => `<div class="row">
+          <select data-c="cDow" data-idx="${idx}" style="padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface)">${E.DAYS.map((dn, i) => `<option value="${i}" ${c.dow === i ? 'selected' : ''}>${dn}</option>`).join('')}</select>
+          <input type="time" data-c="cStart" data-idx="${idx}" value="${c.start}" style="padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface)">
+          <span>→</span>
+          <input type="time" data-c="cEnd" data-idx="${idx}" value="${c.end}" style="padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface)">
+          <button class="ib sm" data-a="courseDel" data-idx="${idx}" aria-label="Supprimer">${icon('trash')}</button>
+        </div>`).join('')}
+        <button class="btn sm" style="align-self:flex-start" data-a="courseAdd">${icon('plus')}Ajouter un créneau</button>
+        </div>` : `<div class="row" style="gap:8px">${s.courses.map(c => `<span class="chip" style="background:var(--course-soft);color:var(--course)">${E.DAYS[c.dow]} ${c.start}–${c.end}</span>`).join('')}</div>`}
+      <p class="hint" style="margin-top:8px">Protégés par défaut pour éviter toute modification accidentelle.</p>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Apparence & préférences</h3></div>
+      <div class="row" style="gap:20px">
+        ${seg('theme', [['auto', 'Auto'], ['light', 'Clair'], ['dark', 'Sombre']], s.theme)}
+        <label class="row" style="gap:8px;cursor:pointer;font-size:13px"><input type="checkbox" data-c="sound" ${s.sound ? 'checked' : ''}> Son à la fin du minuteur Focus</label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Synchronisation & sauvegarde</h3></div>
+      <p class="hint" style="margin-bottom:12px">Exportez vos services et cours vers Google Calendar / Apple Calendar (.ics) ou sauvegardez toutes vos données en JSON.</p>
+      <div class="row">
+        <button class="btn pri" data-a="exportIcs">${icon('download')}Calendrier .ics (3 mois)</button>
+        <button class="btn" data-a="exportFile">${icon('download')}Sauvegarde .json</button>
+        <button class="btn" data-a="importFile">${icon('upload')}Importer .json</button>
+        <button class="btn" data-a="export">Copier JSON</button>
+        <button class="btn" data-a="runTests">Tests moteur</button>
+      </div>
+      <input id="file-import" type="file" accept=".json,application/json" style="display:none">
+      <div class="row" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line2)">
+        <button class="btn sm" data-a="loadDemo">Charger un exemple réaliste</button>
+        <span class="sp"></span>
+        ${U.resetStep ? `<span class="hint">Tout effacer définitivement ?</span><button class="btn sm dng" data-a="resetGo">Oui, effacer</button><button class="btn sm" data-a="resetNo">Annuler</button>` : `<button class="btn sm dng" data-a="resetAsk">Réinitialiser</button>`}
+      </div>
+    </div>`;
+  }
+
+  /* ---------- MODALES ---------- */
+  function modalDay(date) {
+    const dn = E.toDn(date), info = E.dayInfo(dn, S), cs = E.coursesOn(dn, S), acts = S.activities.filter(a => a.date === date).sort(byTime);
+    const raw = E.serviceStarting(dn, S), lv = info.leaves, sv = E.effService(dn, S), jkey = sv ? `${date}|${sv.type}` : null, j = jkey ? (S.journal[jkey] || {}) : {};
+    let h = `<div class="modal-h"><h2>${E.dayLong(dn)}</h2><button class="ib" data-a="closeModal" aria-label="Fermer">${icon('x')}</button></div>
+      <div class="row">${kindChip(info)}<span class="hint">${E.parts(dn).y}</span></div>${timeline(dn)}`;
+    h += `<div class="card soft" style="padding:12px"><div class="hint" style="margin-bottom:8px">Service de ce jour</div><div class="row" style="gap:6px">
+      ${raw && raw.type && !raw.extra ? `<button class="btn sm" data-a="leaveDay" data-d="${date}" data-k="conge">Congé</button><button class="btn sm" data-a="leaveDay" data-d="${date}" data-k="absence">Absence</button>` : `<button class="btn sm" data-a="leaveDay" data-d="${date}" data-k="renfort" data-sh="day">Renfort jour</button><button class="btn sm" data-a="leaveDay" data-d="${date}" data-k="renfort" data-sh="night">Renfort nuit</button>`}
+      ${lv.length ? `<button class="btn sm dng" data-a="leaveClear" data-d="${date}">Retirer</button>` : ''}
+    </div></div>`;
+    cs.forEach(c => { const x = E.sessionsInRange(dn, dn, S).find(s => s.start === c.start); if (x) h += `<div><div class="hint" style="margin-bottom:6px">Cours Full Stack</div>${sessionCard(x)}</div>`; });
+    h += `<div><div class="row" style="margin-bottom:8px"><h3>Activités</h3><span class="sp"></span><button class="btn sm pri" data-a="actNew" data-d="${date}">${icon('plus')}Ajouter</button></div><div class="stack" style="gap:6px">${acts.length ? acts.map(a => actRow(a)).join('') : '<p class="mut sm">Aucune activité ce jour.</p>'}</div></div>`;
+    if (jkey) h += `<div class="field"><label for="jn-m">Journal du service (${svcName(sv.type).toLowerCase()})</label><textarea id="jn-m" data-c="jnote" data-key="${jkey}" placeholder="Notes sur ce service…">${esc(j.note || '')}</textarea></div>`;
+    return h;
+  }
+  function modalAct(m) {
+    const a = m.act, isNew = !m.id;
+    return `<div class="modal-h"><h2>${isNew ? 'Nouvelle activité' : "Modifier l'activité"}</h2><button class="ib" data-a="closeModal" aria-label="Fermer">${icon('x')}</button></div>
+      <div class="fgrid">
+        <div class="field" style="grid-column:1/-1"><label for="af-title">Titre</label><input id="af-title" class="actf" value="${esc(a.title)}"></div>
+        <div class="field"><label for="af-type">Type</label><select id="af-type" class="actf">${Object.entries(T).map(([k, v]) => `<option value="${k}" ${a.type === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+        <div class="field"><label for="af-status">Statut</label><select id="af-status" class="actf">${Object.entries(AST).map(([k, v]) => `<option value="${k}" ${a.status === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+        <div class="field"><label for="af-date">Date</label><input id="af-date" type="date" class="actf" value="${a.date}"></div>
+        <div class="field"><label for="af-start">Début</label><input id="af-start" type="time" step="900" class="actf" value="${a.start}"></div>
+        <div class="field"><label for="af-end">Fin</label><input id="af-end" type="time" step="900" class="actf" value="${a.end}"></div>
+        <div class="field" style="grid-column:1/-1"><label for="af-notes">Notes (facultatif)</label><textarea id="af-notes" class="actf" placeholder="Ex. Chapitre 4, objectif précis, lien…">${esc(a.notes || '')}</textarea></div>
+      </div>
+      <div id="af-msg" class="errs" aria-live="polite"></div>
+      <div class="row">
+        ${isNew ? '' : `<button class="btn dng" data-a="actDel" data-id="${m.id}">${icon('trash')}</button><button class="btn sm" data-a="actShift1" data-id="${m.id}">+1 jour</button>`}
+        <span class="sp"></span>
+        <button class="btn" data-a="closeModal">Annuler</button>
+        <button class="btn pri" data-a="actSave">Enregistrer</button>
+      </div>`;
+  }
+  function modalFocus() {
+    const rem = F.mode === 'pomodoro' ? focusRemainingMs() : focusElapsedMs();
+    const R = 92, C = 2 * Math.PI * R;
+    const pct = F.mode === 'pomodoro' ? Math.min(1, focusElapsedMs() / (F.durationMin * 60000)) : ((focusElapsedMs() % 60000) / 60000);
+    return `<div class="modal-h"><h2>Minuteur de Focus</h2><button class="ib" data-a="closeModal" aria-label="Fermer">${icon('x')}</button></div>
+      <div class="row" style="justify-content:center">${seg('focusMode', [['pomodoro', 'Minuteur'], ['free', 'Chrono libre']], F.mode)}</div>
+      ${F.mode === 'pomodoro' ? `<div class="row" style="justify-content:center;gap:6px">${[15, 25, 45, 60].map(m => `<button class="btn sm ${F.durationMin === m ? 'pri' : ''}" data-a="focusDur" data-m="${m}">${m} min</button>`).join('')}</div>` : ''}
+      <div class="focus-dial">
+        <svg viewBox="0 0 210 210"><circle cx="105" cy="105" r="${R}" fill="none" stroke="var(--line)" stroke-width="10"/>
+        <circle id="f-ring" cx="105" cy="105" r="${R}" fill="none" stroke="var(--c-${F.type})" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - pct)).toFixed(1)}"/></svg>
+        <div class="focus-center"><span class="time" id="f-time">${fmtTimer(rem)}</span><span class="lbl">${F.done ? 'Terminé !' : (F.running ? 'En cours…' : 'Prêt')}</span></div>
+      </div>
+      <div class="fgrid">
+        <div class="field"><label for="f-type">Matière</label><select id="f-type" data-c="focusType">${['ai', 'fr', 'en', 'sport', 'other'].map(k => `<option value="${k}" ${F.type === k ? 'selected' : ''}>${T[k]}</option>`).join('')}</select></div>
+        <div class="field"><label for="f-title">Objectif de la session</label><input id="f-title" data-c="focusTitle" value="${esc(F.title)}" placeholder="Ex. Exercices JS, Vocabulaire…"></div>
+      </div>
+      <div class="row" style="justify-content:center;gap:10px;margin-top:4px">
+        <button class="btn pri" data-a="focusToggle">${icon(F.running ? 'pause' : 'play')}${F.running ? 'Pause' : (focusElapsedMs() > 0 ? 'Reprendre' : 'Démarrer')}</button>
+        <button class="btn" data-a="focusReset">Réinitialiser</button>
+        ${focusElapsedMs() >= 60000 ? `<button class="btn" style="border-color:var(--rest);color:var(--rest)" data-a="focusLog">${icon('check')}Enregistrer la session</button>` : ''}
+      </div>`;
+  }
+  function modalCmd() {
+    const items = [
+      { k: 'home', label: 'Aller à Accueil', ic: 'home', hint: '1', a: 'go', v: 'home' },
+      { k: 'pro', label: 'Aller à Planning professionnel', ic: 'shield', hint: '2', a: 'go', v: 'pro' },
+      { k: 'acad', label: 'Aller à Formation Full Stack', ic: 'cap', hint: '3', a: 'go', v: 'acad' },
+      { k: 'perso', label: 'Aller à Développement personnel', ic: 'trend', hint: '4', a: 'go', v: 'perso' },
+      { k: 'agenda', label: 'Aller à Agenda', ic: 'calendar', hint: '5', a: 'go', v: 'agenda' },
+      { k: 'settings', label: 'Aller à Réglages', ic: 'gear', hint: '6', a: 'go', v: 'settings' },
+      { k: 'new', label: 'Nouvelle activité', ic: 'plus', hint: 'N', a: 'actNew', d: E.fromDn(E.todayDn()) },
+      { k: 'focus', label: 'Ouvrir le minuteur de Focus', ic: 'timer', hint: 'T', a: 'openFocus' },
+      { k: 'plan', label: 'Planifier la semaine en cours', ic: 'wand', a: 'planWeek', w: E.weekStart(E.todayDn()) },
+      { k: 'theme', label: 'Changer le thème (Clair / Sombre)', ic: isDark() ? 'sun' : 'moon', a: 'themeToggle' },
+      { k: 'ics', label: 'Exporter le calendrier (.ics)', ic: 'download', a: 'exportIcs' },
+      { k: 'tests', label: 'Lancer les tests des calculs', ic: 'check', a: 'runTests' }
+    ];
+    const q = (U.cmdQ || '').toLowerCase().trim();
+    const filtered = items.filter(it => !q || it.label.toLowerCase().includes(q));
+    return `<div class="modal-h"><h2>Commandes rapides</h2><button class="ib" data-a="closeModal" aria-label="Fermer">${icon('x')}</button></div>
+      <input id="cmd-inp" class="cmd-input" placeholder="Tapez une action ou une page…" value="${esc(U.cmdQ)}" autofocus>
+      <div class="cmd-list">${filtered.map(it => `<button class="cmd-item" data-a="${it.a}" ${it.v ? `data-v="${it.v}"` : ''} ${it.d ? `data-d="${it.d}"` : ''} ${it.w ? `data-w="${it.w}"` : ''}>${icon(it.ic)}<span>${esc(it.label)}</span>${it.hint ? `<span class="hint"><kbd class="kbd">${it.hint}</kbd></span>` : ''}</button>`).join('') || '<p class="mut sm" style="padding:12px">Aucun résultat.</p>'}</div>`;
+  }
+  function modalSetup() {
+    const s = S.settings;
+    return `<div class="modal-h"><h2>Bienvenue dans Smart Life Planner</h2></div>
+      <p class="mut">Indiquez un jour connu de votre rotation : tout votre planning (services, conflits de cours et créneaux libres) est calculé automatiquement.</p>
+      ${refForm(s.refDate, s.refPhase)}
+      <div class="row"><button class="btn" data-a="setupLater">Plus tard</button><span class="sp"></span><button class="btn pri" data-a="setupSave">Valider et planifier</button></div>`;
+  }
+  function modalJson(m) {
+    return `<div class="modal-h"><h2>${m.mode === 'export' ? 'Exporter (JSON)' : 'Importer (JSON)'}</h2><button class="ib" data-a="closeModal" aria-label="Fermer">${icon('x')}</button></div>
+      <p class="hint">${m.mode === 'export' ? 'Copiez ce texte ou téléchargez le fichier pour sauvegarder toutes vos données.' : 'Collez ici une sauvegarde exportée.'}</p>
+      <div class="field"><label for="js-box">Données</label><textarea id="js-box" class="code" ${m.mode === 'export' ? 'readonly' : ''}>${m.mode === 'export' ? esc(JSON.stringify(S, null, 2)) : ''}</textarea></div>
+      <div class="row"><span class="sp"></span>${m.mode === 'export' ? `<button class="btn" data-a="exportFile">${icon('download')}Télécharger</button><button class="btn pri" data-a="copyJson">${icon('copy')}Copier</button>` : `<button class="btn pri" data-a="importGo">Importer</button>`}</div>`;
+  }
+  function modalTests() {
+    const r = E.selfTest(), ko = r.filter(x => !x.ok).length;
+    return `<div class="modal-h"><h2>Tests des calculs</h2><button class="ib" data-a="closeModal" aria-label="Fermer">${icon('x')}</button></div>
+      <div class="row"><span class="chip ${ko ? 'b-conflict' : 'b-ok'}">${r.length - ko} / ${r.length} réussis</span></div>
+      <div class="stack" style="gap:6px;max-height:60vh;overflow-y:auto">${r.map(x => `<div class="res"><span class="${x.ok ? 'ok' : 'ko'}">${x.ok ? '✓' : '✗'}</span><span>${esc(x.name)}${x.ok ? '' : ' — ' + esc(x.info)}</span></div>`).join('')}</div>`;
+  }
+  function readAct() {
+    const g = id => ($('#' + id) || {}).value;
+    return { title: (g('af-title') || '').trim(), type: g('af-type'), status: g('af-status'), date: g('af-date'), start: g('af-start'), end: g('af-end'), notes: (g('af-notes') || '').trim() };
+  }
+  function liveCheck() {
+    const el = $('#af-msg'); if (!el || !U.modal || U.modal.t !== 'act') return;
+    const a = readAct(); if (!a.date || !a.start || !a.end) { el.innerHTML = ''; return; }
+    const v = E.validateActivity(a, S, U.modal.id);
+    el.innerHTML = v.errors.map(e => `<div class="alert danger" style="cursor:default">${icon('alert')}<span>${esc(e)}</span></div>`).join('') + v.warnings.map(e => `<div class="alert warn" style="cursor:default">${icon('alert')}<span>${esc(e)}</span></div>`).join('');
+  }
+  function renderModal() {
+    const el = $('#modal'), m = U.modal;
+    if (!m) { el.innerHTML = ''; return; }
+    const body = m.t === 'day' ? modalDay(m.date)
+      : m.t === 'act' ? modalAct(m)
+      : m.t === 'focus' ? modalFocus()
+      : m.t === 'cmd' ? modalCmd()
+      : m.t === 'setup' ? modalSetup()
+      : m.t === 'json' ? modalJson(m)
+      : modalTests();
+    el.innerHTML = `<div class="ov" data-a="ovClick"><div class="modal ${m.t === 'tests' || m.t === 'day' ? 'wide' : ''}" role="dialog" aria-modal="true">${body}</div></div>`;
+    if (m.t === 'act') liveCheck();
+    if (m.t === 'cmd') { const inp = $('#cmd-inp'); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } }
+  }
+
+  /* ---------- RENDU PRINCIPAL ---------- */
+  const VIEWS = {
+    home: { t: 'Accueil', n: 'Accueil', s: 'Accueil', i: 'home', f: vHome },
+    pro: { t: 'Planning professionnel', n: 'Planning pro', s: 'Service', i: 'shield', f: vPro },
+    acad: { t: 'Formation Full Stack', n: 'Formation', s: 'Cours', i: 'cap', f: vAcad },
+    perso: { t: 'Développement personnel', n: 'Développement', s: 'Progrès', i: 'trend', f: vPerso },
+    agenda: { t: 'Agenda', n: 'Agenda', s: 'Agenda', i: 'calendar', f: vAgenda },
+    settings: { t: 'Réglages', n: 'Réglages', s: 'Réglages', i: 'gear', f: vSettings }
+  };
+
+  function render() {
+    const y = window.scrollY, V = VIEWS[U.view] || VIEWS.home, now = new Date(), t = E.todayDn(now);
+    const info = E.dayInfo(t, S), alerts7 = E.computeAlerts(S, t, 7).filter(a => a.level === 'danger');
+    const todoMk = S.makeups.filter(m => m.status !== 'done').length;
+    const wp = E.weekProgress(S, E.weekStart(t));
+    const learnPct = (wp.fr.goal + wp.en.goal + wp.ai.goal) ? Math.min(100, Math.round((wp.fr.done + wp.en.done + wp.ai.done) / (wp.fr.goal + wp.en.goal + wp.ai.goal) * 100)) : 0;
+    const navs = Object.entries(VIEWS);
+
+    let banners = '';
+    if (!S.settings.configured) banners += `<div class="banner">${icon('alert')}Date de référence non configurée : le planning n'est pas fiable.<button class="btn sm" data-a="openSetup">Configurer</button></div>`;
+    else if (alerts7.length) banners += `<div class="banner danger">${icon('alert')}${alerts7.length} conflit(s) détecté(s) dans les 7 prochains jours.<button class="btn sm" data-a="go" data-v="acad">Voir</button></div>`;
+    if (U.installPrompt) banners += `<div class="banner install">${icon('download')}Installez Smart Life Planner sur votre écran d'accueil.<span class="sp"></span><button class="btn sm pri" data-a="pwaInstall">Installer</button><button class="ib sm" data-a="pwaDismiss" aria-label="Fermer">${icon('x')}</button></div>`;
+
+    const focusRunning = F.running || focusElapsedMs() > 0;
+    const badgeOf = k => k === 'home' && alerts7.length ? `<span class="nb">${alerts7.length}</span>` : (k === 'acad' && todoMk ? `<span class="nb warn">${todoMk}</span>` : '');
+
+    $('#app').innerHTML = `<div class="app">
+      <aside class="side">
+        <div class="brand"><div class="logo">${icon('calendar')}</div><div><b>Smart Life Planner</b><span>Douanes · Full Stack</span></div></div>
+        <div class="side-status ${kcls(info)}">
+          <div class="ss-top"><span>Cycle 4 jours</span><span class="chip ${kcls(info)}" style="padding:2px 8px;font-size:10.5px">${esc(info.short)}</span></div>
+          <div class="cycle-strip">${['J', 'N', 'R', 'R2'].map((lbl, idx) => `<div class="cycle-pill ${info.phase === idx ? 'cur' : ''}" title="${E.PHASE_NAMES[idx]}">${lbl}</div>`).join('')}</div>
+        </div>
+        <button class="cmd-btn" data-a="openCmd"><span class="row" style="gap:7px">${icon('search')}Rechercher…</span><kbd class="kbd">⌘K</kbd></button>
+        <div style="height:4px"></div>
+        ${navs.map(([k, v]) => `<button class="nav ${U.view === k ? 'on' : ''}" data-a="go" data-v="${k}">${icon(v.i)}<span>${v.n}</span>${badgeOf(k)}</button>`).join('')}
+        <div class="side-foot">
+          <div class="sf-row"><span>Objectifs semaine</span><span class="num">${learnPct}%</span></div>
+          ${bar(learnPct, 0, 100)}
+          <span>Base : ${E.dayShort(E.toDn(S.settings.refDate))} (${E.PHASE_SHORT[S.settings.refPhase]})</span>
+        </div>
+      </aside>
+      <div class="main">
+        <header class="top">
+          <div class="top-titles"><h1>${V.t}</h1><div class="date">${E.dayLong(t)} ${E.parts(t).y}</div></div>
+          <div class="top-actions">
+            ${focusRunning ? `<button class="focus-pill" data-a="openFocus"><span class="dotp"></span><span id="top-focus">${fmtTimer(F.mode === 'pomodoro' ? focusRemainingMs() : focusElapsedMs())}</span></button>` : `<button class="ib" data-a="openFocus" title="Minuteur Focus (T)" aria-label="Minuteur Focus">${icon('timer')}</button>`}
+            <button class="ib" data-a="openCmd" title="Commandes (Ctrl+K)" aria-label="Commandes rapides">${icon('search')}</button>
+            <button class="ib" data-a="themeToggle" title="Changer de thème" aria-label="Changer de thème">${icon(isDark() ? 'sun' : 'moon')}</button>
+            <button class="btn pri hide-sm" data-a="actNew" data-d="${E.fromDn(t)}">${icon('plus')}Activité</button>
+          </div>
+        </header>
+        ${banners}
+        <main id="main">${V.f()}</main>
+      </div>
+      <nav class="bottom" aria-label="Navigation">
+        ${navs.map(([k, v]) => `<button class="bnav ${U.view === k ? 'on' : ''}" data-a="go" data-v="${k}">${icon(v.i)}<span>${v.s}</span>${(k === 'home' && alerts7.length) || (k === 'acad' && todoMk) ? '<i class="bnb"></i>' : ''}</button>`).join('')}
+      </nav>
+    </div>`;
+    window.scrollTo(0, y);
+  }
+  function refresh() { render(); renderModal(); }
+
+  /* ---------- ACTIONS ---------- */
+  const A = {
+    go(d) { U.view = d.v; U.modal = null; location.hash = d.v; refresh(); window.scrollTo(0, 0); },
+    acadGo() { U.view = 'acad'; U.acadSub = 'makeups'; location.hash = 'acad'; refresh(); },
+    alertGo(d) {
+      if (d.k === 'makeups') { U.view = 'acad'; U.acadSub = 'makeups'; refresh(); }
+      else if (d.k === 'goal') { U.view = 'perso'; refresh(); }
+      else if (d.d) { U.modal = { t: 'day', date: d.d }; refresh(); }
+    },
+    themeToggle() { S.settings.theme = isDark() ? 'light' : 'dark'; applyTheme(); save(); refresh(); },
+    theme(d) { S.settings.theme = d.s; applyTheme(); save(); refresh(); },
+    proSub(d) { U.proSub = d.s; refresh(); },
+    acadSub(d) { U.acadSub = d.s; refresh(); },
+    agSub(d) { U.agSub = d.s; refresh(); },
+    mprev() { U.mM--; if (U.mM < 0) { U.mM = 11; U.mY--; } refresh(); },
+    mnext() { U.mM++; if (U.mM > 11) { U.mM = 0; U.mY++; } refresh(); },
+    mtoday() { const n = new Date(); U.mY = n.getFullYear(); U.mM = n.getMonth(); refresh(); },
+    yprev() { U.yY--; refresh(); }, ynext() { U.yY++; refresh(); },
+    openMonth(d) { U.mY = U.yY; U.mM = Number(d.m); U.proSub = 'month'; refresh(); },
+    wprev() { U.weekDn -= 7; refresh(); }, wnext() { U.weekDn += 7; refresh(); },
+    wtoday() { U.weekDn = E.weekStart(E.todayDn()); refresh(); },
+    day(d) { U.modal = { t: 'day', date: d.d }; refresh(); },
+    closeModal() { U.modal = null; refresh(); },
+    ovClick(d, e) { if (e.target.classList.contains('ov')) A.closeModal(); },
+    openCmd() { U.cmdQ = ''; U.modal = { t: 'cmd' }; refresh(); },
+    openFocus() { U.modal = { t: 'focus' }; refresh(); },
+    openFocusType(d) { F.type = d.t || 'ai'; F.title = ''; U.modal = { t: 'focus' }; refresh(); },
+    focusMode(d) { F.mode = d.s; F.running = false; F.elapsedBefore = 0; F.done = false; renderModal(); },
+    focusDur(d) { F.durationMin = Number(d.m); F.running = false; F.elapsedBefore = 0; F.done = false; renderModal(); },
+    focusToggle() {
+      if (F.running) { F.elapsedBefore += Date.now() - F.startedAt; F.running = false; }
+      else { if (F.done) { F.elapsedBefore = 0; F.done = false; } F.startedAt = Date.now(); F.running = true; }
+      refresh();
+    },
+    focusReset() { F.running = false; F.elapsedBefore = 0; F.done = false; refresh(); },
+    focusLog() {
+      const mins = Math.max(15, Math.round(focusElapsedMs() / 60000 / 5) * 5);
+      const now = new Date(), endM = Math.min(1425, Math.round((now.getHours() * 60 + now.getMinutes()) / 15) * 15);
+      const startM = Math.max(0, endM - mins);
+      S.activities.push({
+        id: E.uid(), date: E.fromDn(E.todayDn(now)), start: E.mtime(startM), end: E.mtime(Math.max(startM + 15, endM)),
+        type: F.type, title: F.title.trim() || `${T[F.type]} (Focus)`, notes: `Session Focus (${mins} min)`,
+        status: 'done', auto: false, locked: true
+      });
+      F.running = false; F.elapsedBefore = 0; F.done = false; F.title = '';
+      save(); U.modal = null; toast(`Session Focus enregistrée (${mins} min).`, 'ok'); refresh();
+    },
+    sess(d) {
+      E.setSessionStatus(S, d.d, d.s); save();
+      if (d.s === 'absent') toast('Absence enregistrée : rattrapage créé.', 'warn');
+      refresh();
+    },
+    actToggle(d) {
+      const a = S.activities.find(x => x.id === d.id); if (!a) return;
+      E.setActivityStatus(S, a, a.status === 'done' ? 'planned' : 'done'); save();
+      toast(a.status === 'done' ? 'Activité validée ✓' : 'Remise à faire.', a.status === 'done' ? 'ok' : '');
+      refresh();
+    },
+    actNew(d) {
+      const date = d.d || E.fromDn(E.todayDn()), type = d.t || 'fr';
+      const dflt = { fr: '15:00', en: '11:00', ai: '10:00', sport: '17:30', other: '14:00', rattrapage: '10:00' }[type];
+      const s = E.tmin(dflt), len = type === 'sport' ? Number(S.settings.sportMin) : Number(S.settings.actMin);
+      U.modal = { t: 'act', id: null, act: { title: T[type], type, status: 'planned', date, start: E.mtime(s), end: E.mtime(s + len), notes: '' } };
+      refresh();
+    },
+    actEdit(d) { const a = S.activities.find(x => x.id === d.id); if (!a) return; U.modal = { t: 'act', id: a.id, act: { ...a } }; refresh(); },
+    actShift1(d) {
+      const a = S.activities.find(x => x.id === d.id); if (!a) return;
+      const nd = E.fromDn(E.toDn(a.date) + 1);
+      const v = E.validateActivity({ ...a, date: nd }, S, a.id);
+      if (v.errors.length) { toast('Impossible demain : ' + v.errors[0], 'err'); return; }
+      a.date = nd; a.auto = false; a.locked = true;
+      save(); U.modal = null; toast('Activité reportée à ' + E.dayShort(E.toDn(nd)) + '.', 'ok'); refresh();
+    },
+    actSave() {
+      const f = readAct(), m = U.modal; if (!f.title) f.title = T[f.type];
+      if (!f.date || !f.start || !f.end) { toast('Renseignez la date et les horaires.', 'err'); return; }
+      const v = E.validateActivity(f, S, m.id);
+      if (v.errors.length) { liveCheck(); toast('Impossible : ' + v.errors[0], 'err'); return; }
+      if (m.id) {
+        const a = S.activities.find(x => x.id === m.id); Object.assign(a, f, { auto: false, locked: true });
+        if (a.status !== m.act.status) E.setActivityStatus(S, a, a.status);
+      } else {
+        const created = { id: E.uid(), ...f, auto: false, locked: false, makeupId: m.makeupId || null };
+        S.activities.push(created);
+        if (m.makeupId) { const mk = S.makeups.find(x => x.id === m.makeupId); if (mk) { mk.activityId = created.id; mk.status = 'planned'; } }
+      }
+      save(); U.modal = null; toast(v.warnings.length ? 'Enregistrée. Attention : ' + v.warnings[0] : 'Activité enregistrée.', v.warnings.length ? 'warn' : 'ok'); refresh();
+    },
+    actDel(d) {
+      const a = S.activities.find(x => x.id === d.id);
+      if (a && a.makeupId) { const mk = S.makeups.find(m => m.id === a.makeupId); if (mk) { mk.activityId = null; mk.status = 'todo'; } }
+      S.activities = S.activities.filter(x => x.id !== d.id); save(); U.modal = null; toast('Activité supprimée.'); refresh();
+    },
+    planWeek(d) { const t = E.todayDn(), r = E.planWeek(S, Number(d.w), t, true); save(); planToast(r, 0); refresh(); },
+    planAhead(d) { const t = E.todayDn(), r = E.planWeeks(S, Number(d.w), 4, t, true); save(); planToast(r, 0); refresh(); },
+    clearAuto(d) {
+      const w = Number(d.w), n = S.activities.length;
+      S.activities = S.activities.filter(a => { const x = E.toDn(a.date); return !(a.auto && a.status === 'planned' && !a.makeupId && x >= w && x <= w + 6); });
+      save(); toast(`${n - S.activities.length} activité(s) retirée(s).`); refresh();
+    },
+    leavePreset(d) {
+      const from = $('#lv-from').value || E.fromDn(E.todayDn());
+      $('#lv-to').value = E.fromDn(E.toDn(from) + Number(d.n) - 1);
+    },
+    leaveAdd() {
+      const kind = $('#lv-kind').value, from = $('#lv-from').value, to = $('#lv-to').value || from, shift = $('#lv-shift').value;
+      if (!from) { toast('Choisissez une date.', 'err'); return; }
+      let n = 0;
+      for (let d = E.toDn(from); d <= E.toDn(to) && d < E.toDn(from) + 400; d++) {
+        const raw = E.serviceStarting(d, { ...S, leaves: [] }), date = E.fromDn(d);
+        if (S.leaves.some(l => l.date === date)) continue;
+        if (kind === 'renfort' ? !raw : !!raw) { S.leaves.push({ id: E.uid(), date, kind, shift: kind === 'renfort' ? shift : null }); n++; }
+      }
+      if (!n) { toast(kind === 'renfort' ? 'Ces jours ont déjà un service.' : 'Aucun service à annuler sur cette période.', 'warn'); return; }
+      replan(true); toast(`${n} jour(s) ajouté(s) et planning ajusté.`, 'ok'); refresh();
+    },
+    leaveDay(d) { S.leaves = S.leaves.filter(l => l.date !== d.d); S.leaves.push({ id: E.uid(), date: d.d, kind: d.k, shift: d.sh || null }); replan(true); toast('Planning mis à jour.', 'ok'); refresh(); },
+    leaveClear(d) { S.leaves = S.leaves.filter(l => l.date !== d.d); replan(true); toast('Planning mis à jour.'); refresh(); },
+    leaveDel(d) { S.leaves = S.leaves.filter(l => l.id !== d.id); replan(true); toast('Entrée supprimée.'); refresh(); },
+    jEnergy(d) { const j = S.journal[d.key] || (S.journal[d.key] = {}); j.energy = Number(d.v); save(); refresh(); },
+    mkPropose(d) {
+      const mk = S.makeups.find(m => m.id === d.id), t = E.todayDn(), c = E.proposeMakeupSlot(S, mk, t);
+      if (!c) { toast('Aucun créneau libre de 2 h dans les 4 prochaines semaines.', 'warn'); return; }
+      const a = { id: E.uid(), date: E.fromDn(c.dn), start: E.mtime(c.start), end: E.mtime(c.end), type: 'rattrapage', title: `Rattrapage du ${E.dayShort(E.toDn(mk.sessionDate))}`, notes: '', status: 'planned', auto: false, locked: true, makeupId: mk.id };
+      S.activities.push(a); mk.activityId = a.id; mk.status = 'planned'; save(); toast(`Rattrapage planifié : ${E.dayLong(c.dn)} à ${a.start}.`, 'ok'); refresh();
+    },
+    mkManual(d) {
+      const mk = S.makeups.find(m => m.id === d.id), t = E.todayDn();
+      U.modal = { t: 'act', id: null, makeupId: mk.id, act: { title: `Rattrapage du ${E.dayShort(E.toDn(mk.sessionDate))}`, type: 'rattrapage', status: 'planned', date: E.fromDn(t + 1), start: '10:00', end: '12:00', notes: '' } };
+      refresh();
+    },
+    mkDone(d) { const mk = S.makeups.find(m => m.id === d.id); mk.status = 'done'; S.sessions[mk.sessionDate] = { status: 'makeup' }; save(); toast('Rattrapage validé ✓', 'ok'); refresh(); },
+    modAdd() { const v = ($('#mod-new').value || '').trim(); if (!v) return; S.modules.push({ id: E.uid(), name: v, pct: 0 }); save(); refresh(); },
+    modDel(d) { S.modules = S.modules.filter(m => m.id !== d.id); save(); refresh(); },
+    toggleCourseEdit() { U.unlockCourses = !U.unlockCourses; refresh(); },
+    courseAdd() { S.settings.courses.push({ dow: 3, start: '19:00', end: '21:00' }); save(); refresh(); },
+    courseDel(d) { if (S.settings.courses.length <= 1) { toast('Gardez au moins un cours.', 'warn'); return; } S.settings.courses.splice(Number(d.idx), 1); save(); refresh(); },
+    fltReset() { U.flt = { q: '', from: '', to: '', type: 'all', status: 'all' }; refresh(); },
+    saveSettings() {
+      const s = S.settings, ref = $('#st-ref').value, ph = Number($('#st-phase').value);
+      if (!ref) { toast('Choisissez une date de référence.', 'err'); return; }
+      s.refDate = ref; s.refPhase = ph; s.configured = true; if (!s.since) s.since = E.fromDn(E.todayDn());
+      const ds = $('#s-dayStart').value, ns = $('#s-nightStart').value, sh = parseInt($('#s-shiftHours').value, 10);
+      if (ds) s.dayStart = ds; if (ns) s.nightStart = ns; if (sh >= 6 && sh <= 16) s.shiftHours = sh;
+      ['fr', 'en', 'ai', 'sport'].forEach(k => { const v = parseFloat($('#g-' + k).value); if (!isNaN(v) && v >= 0) s.goals[k] = v; });
+      const sm = parseInt($('#g-sportMin').value, 10); if (sm >= 30) s.sportMin = sm;
+      const am = parseInt($('#g-actMin').value, 10); if (am >= 30) s.actMin = am;
+      replan(); refresh();
+    },
+    setupSave() {
+      const ref = $('#st-ref').value; if (!ref) { toast('Choisissez une date de référence.', 'err'); return; }
+      S.settings.refDate = ref; S.settings.refPhase = Number($('#st-phase').value); S.settings.configured = true; if (!S.settings.since) S.settings.since = E.fromDn(E.todayDn());
+      U.modal = null; replan(); refresh();
+    },
+    setupLater() { U.modal = null; refresh(); },
+    openSetup() { U.modal = { t: 'setup' }; refresh(); },
+    export() { U.modal = { t: 'json', mode: 'export' }; refresh(); },
+    exportFile() { downloadFile(`smart-life-planner-${E.fromDn(E.todayDn())}.json`, JSON.stringify(S, null, 2), 'application/json'); toast('Sauvegarde .json téléchargée.', 'ok'); },
+    importFile() { const inp = $('#file-import'); if (inp) inp.click(); },
+    exportIcs() { downloadFile(`smart-life-planner-${E.fromDn(E.todayDn())}.ics`, E.exportICS(S, E.todayDn(), 90), 'text/calendar;charset=utf-8'); toast('Calendrier .ics téléchargé (90 jours).', 'ok'); },
+    exportCsv() {
+      const rows = [['Date', 'Début', 'Fin', 'Matière', 'Titre', 'Statut', 'Notes']];
+      S.activities.slice().sort(byTime).forEach(a => rows.push([a.date, a.start, a.end, T[a.type], a.title, AST[a.status], a.notes || ''].map(v => `"${String(v).replace(/"/g, '""')}"`)));
+      downloadFile(`activites-${E.fromDn(E.todayDn())}.csv`, rows.map(r => r.join(',')).join('\n'), 'text/csv;charset=utf-8');
+      toast('Export CSV téléchargé.', 'ok');
+    },
+    copyJson() {
+      const box = $('#js-box'); box.select();
+      (navigator.clipboard ? navigator.clipboard.writeText(box.value) : Promise.reject()).then(() => toast('Copié !', 'ok'), () => { try { document.execCommand('copy'); toast('Copié !', 'ok'); } catch (e) { toast('Copie manuelle requise.', 'warn'); } });
+    },
+    importGo() {
+      try { const o = JSON.parse($('#js-box').value); if (!o || !o.settings || !Array.isArray(o.activities)) throw 0; S = migrate(o); save(); applyTheme(); U.modal = null; toast('Données importées.', 'ok'); refresh(); }
+      catch (e) { toast('Sauvegarde invalide.', 'err'); }
+    },
+    loadDemo() {
+      const t = E.todayDn(), wk = E.weekStart(t);
+      S.settings.configured = true;
+      if (!S.settings.since) S.settings.since = E.fromDn(t - 21);
+      E.planWeeks(S, wk - 28, 6, wk - 28, true);
+      S.activities.forEach(a => { const d = E.toDn(a.date); if (d < t) a.status = 'done'; });
+      // Add sample module progress
+      [100, 90, 85, 65, 50, 35, 20, 0].forEach((p, i) => { if (S.modules[i]) S.modules[i].pct = p; });
+      save(); toast('Exemple chargé : découvrez les graphiques et séries !', 'ok'); refresh();
+    },
+    pwaInstall() { if (U.installPrompt) { U.installPrompt.prompt(); U.installPrompt.userChoice.finally(() => { U.installPrompt = null; refresh(); }); } },
+    pwaDismiss() { U.installPrompt = null; refresh(); },
+    runTests() { U.modal = { t: 'tests' }; refresh(); },
+    resetAsk() { U.resetStep = 1; refresh(); }, resetNo() { U.resetStep = 0; refresh(); },
+    resetGo() { S = defaultState(); save(); applyTheme(); U.resetStep = 0; U.modal = { t: 'setup' }; refresh(); }
+  };
+
+  /* ---------- ÉVÉNEMENTS ---------- */
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-a]'); if (!el) return;
+    const fn = A[el.dataset.a]; if (fn) { if (el.tagName === 'A') e.preventDefault(); fn(el.dataset, e); }
+  });
+  document.addEventListener('change', e => {
+    const el = e.target, c = el.dataset && el.dataset.c;
+    if (el.id === 'file-import' && el.files && el.files[0]) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try { const o = JSON.parse(reader.result); if (!o || !o.settings || !Array.isArray(o.activities)) throw 0; S = migrate(o); save(); applyTheme(); toast('Sauvegarde importée.', 'ok'); refresh(); }
+        catch (err) { toast('Fichier JSON invalide.', 'err'); }
+      };
+      reader.readAsText(el.files[0]); el.value = '';
+      return;
+    }
+    if (c === 'sf') { U.sf[el.dataset.f] = el.value; refresh(); }
+    else if (c === 'flt') { U.flt[el.dataset.f] = el.value; refresh(); }
+    else if (c === 'jnote' || c === 'jextra') {
+      const k = el.dataset.key, j = S.journal[k] || (S.journal[k] = {});
+      if (c === 'jnote') j.note = el.value; else j.extra = el.value; save();
+      toast('Journal enregistré.', 'ok');
+    }
+    else if (c === 'modName') { const m = S.modules.find(x => x.id === el.dataset.id); if (m) { m.name = el.value; save(); } }
+    else if (c === 'modPct') { const m = S.modules.find(x => x.id === el.dataset.id); if (m) { m.pct = Number(el.value); save(); refresh(); } }
+    else if (c === 'cDow') { S.settings.courses[Number(el.dataset.idx)].dow = Number(el.value); save(); }
+    else if (c === 'cStart') { S.settings.courses[Number(el.dataset.idx)].start = el.value; save(); }
+    else if (c === 'cEnd') { S.settings.courses[Number(el.dataset.idx)].end = el.value; save(); }
+    else if (c === 'sound') { S.settings.sound = el.checked; save(); }
+    else if (c === 'focusType') { F.type = el.value; renderModal(); }
+    else if (el.classList && el.classList.contains('livep')) { const r = $('#st-ref').value, p = Number($('#st-phase').value); if (r) $('#st-prev').innerHTML = preview(r, p); }
+  });
+  document.addEventListener('input', e => {
+    const el = e.target;
+    if (el.id === 'cmd-inp') { U.cmdQ = el.value; renderModal(); return; }
+    if (el.dataset && el.dataset.c === 'fltq') { U.flt.q = el.value; const pos = el.selectionStart; refresh(); const ni = $('#f-q'); if (ni) { ni.focus(); ni.setSelectionRange(pos, pos); } return; }
+    if (el.dataset && el.dataset.c === 'focusTitle') { F.title = el.value; return; }
+    if (el.classList && el.classList.contains('actf')) liveCheck();
+    if (el.classList && el.classList.contains('livep')) { const r = $('#st-ref').value, p = Number($('#st-phase').value); if (r) $('#st-prev').innerHTML = preview(r, p); }
+  });
+
+  /* Drag & Drop Agenda semaine */
+  document.addEventListener('dragstart', e => {
+    const el = e.target.closest('[data-drag]'); if (!el) return;
+    U.dragId = el.dataset.drag; e.dataTransfer.effectAllowed = 'move';
+  });
+  document.addEventListener('dragover', e => {
+    const card = e.target.closest('[data-drop-date]'); if (!card || !U.dragId) return;
+    e.preventDefault(); card.classList.add('drag-over');
+  });
+  document.addEventListener('dragleave', e => {
+    const card = e.target.closest('[data-drop-date]'); if (card) card.classList.remove('drag-over');
+  });
+  document.addEventListener('drop', e => {
+    const card = e.target.closest('[data-drop-date]');
+    if (!card || !U.dragId) return;
+    e.preventDefault(); card.classList.remove('drag-over');
+    const a = S.activities.find(x => x.id === U.dragId); U.dragId = null;
+    if (!a || a.date === card.dataset.dropDate) return;
+    const v = E.validateActivity({ ...a, date: card.dataset.dropDate }, S, a.id);
+    if (v.errors.length) { toast('Déplacement refusé : ' + v.errors[0], 'err'); return; }
+    a.date = card.dataset.dropDate; a.auto = false; a.locked = true;
+    save(); toast(v.warnings.length ? 'Déplacée (' + v.warnings[0] + ')' : 'Activité déplacée.', v.warnings.length ? 'warn' : 'ok'); refresh();
+  });
+
+  /* Raccourcis clavier */
+  document.addEventListener('keydown', e => {
+    const tag = (e.target && e.target.tagName) || '';
+    const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); A.openCmd(); return; }
+    if (e.key === 'Escape' && U.modal && U.modal.t !== 'setup') { A.closeModal(); return; }
+    if (typing || U.modal || e.metaKey || e.ctrlKey || e.altKey) return;
+    const map = { '1': 'home', '2': 'pro', '3': 'acad', '4': 'perso', '5': 'agenda', '6': 'settings' };
+    if (map[e.key]) { A.go({ v: map[e.key] }); return; }
+    if (e.key.toLowerCase() === 'n') { A.actNew({ d: E.fromDn(E.todayDn()) }); return; }
+    if (e.key.toLowerCase() === 't') { A.openFocus(); return; }
+  });
+
+  /* Compteur en direct + Anneau Hero + Minuteur Focus */
+  setInterval(() => {
+    const nowMs = Date.now();
+    document.querySelectorAll('[data-cd]').forEach(el => {
+      const ms = Number(el.dataset.cd) - nowMs;
+      el.textContent = fmtCd(ms);
+      if (ms < -1000 && !el.dataset.done) { el.dataset.done = '1'; render(); }
+    });
+    const rw = document.querySelector('[data-ring-s]');
+    if (rw) {
+      const rs = Number(rw.dataset.ringS), re = Number(rw.dataset.ringE), circ = Number(rw.dataset.ringCirc);
+      const pct = re > rs ? Math.min(100, Math.max(0, (nowMs - rs) / (re - rs) * 100)) : 0;
+      const fg = rw.querySelector('.ring-fg'), b = rw.querySelector('.ring-lbl b');
+      if (fg) fg.style.strokeDashoffset = (circ * (1 - pct / 100)).toFixed(1);
+      if (b) b.textContent = Math.round(pct) + '%';
+    }
+    if (F.running) {
+      const elMs = focusElapsedMs(), remMs = F.mode === 'pomodoro' ? focusRemainingMs() : elMs;
+      const topF = $('#top-focus'); if (topF) topF.textContent = fmtTimer(remMs);
+      const fTime = $('#f-time'); if (fTime) fTime.textContent = fmtTimer(remMs);
+      const fRing = $('#f-ring');
+      if (fRing) {
+        const C = 2 * Math.PI * 92;
+        const pct = F.mode === 'pomodoro' ? Math.min(1, elMs / (F.durationMin * 60000)) : ((elMs % 60000) / 60000);
+        fRing.style.strokeDashoffset = (C * (1 - pct)).toFixed(1);
+      }
+      if (F.mode === 'pomodoro' && remMs <= 0) {
+        F.elapsedBefore = F.durationMin * 60000; F.running = false; F.done = true;
+        chime();
+        toast(`Session Focus terminée (${F.durationMin} min) !`, 'ok', 'Enregistrer', () => A.focusLog());
+        refresh();
+      }
+    }
+  }, 500);
+
+  let lastDay = E.todayDn();
+  setInterval(() => { const n = E.todayDn(); if (n !== lastDay) { lastDay = n; refresh(); } }, 30000);
+
+  /* PWA install prompt */
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); U.installPrompt = e; refresh(); });
+
+  /* Routage par hash (#pro, #acad, etc.) */
+  const applyHash = () => { const h = location.hash.replace('#', ''); if (VIEWS[h]) U.view = h; };
+  window.addEventListener('hashchange', () => { applyHash(); refresh(); });
+  applyHash();
+
+  applyTheme();
+  if (!S.settings.configured) U.modal = { t: 'setup' };
+  refresh();
+  window.__slp = { get S() { return S; }, U, F, E, refresh };
+})();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').then(function (reg) {
+      reg.addEventListener('updatefound', function () {
+        const nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener('statechange', function () {
+          if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+            nw.postMessage({ type: 'SKIP_WAITING' });
+          }
+        });
+      });
+    }).catch(function () {});
+  });
+}
+</script>
+</body></html>
